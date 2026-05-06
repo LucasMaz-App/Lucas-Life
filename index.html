@@ -1,0 +1,1743 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lucas' Life</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,600&family=Tenor+Sans&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+
+:root{
+  --bg:#0c0b09;
+  --bg2:#111009;
+  --surface:#16140f;
+  --surface2:#1e1b13;
+  --surface3:#252219;
+  --gold:#c9a84c;
+  --gold2:#e2c068;
+  --gold-dim:rgba(201,168,76,0.12);
+  --gold-glow:rgba(201,168,76,0.22);
+  --cognac:#8b4a1e;
+  --cognac-light:#c2693a;
+  --text:#f0e8d0;
+  --text2:#c8b98a;
+  --muted:#7a6e52;
+  --dim:#3d3526;
+  --border:rgba(201,168,76,0.15);
+  --border-hover:rgba(201,168,76,0.35);
+  --snake1:#1a1810;
+  --snake2:#222018;
+  --rose:#c96b4a;
+}
+
+/* Snake skin SVG pattern */
+body{
+  font-family:'Montserrat',sans-serif;
+  background:var(--bg);
+  min-height:100vh;
+  color:var(--text);
+  padding-bottom:5rem;
+  overflow-x:hidden;
+  position:relative;
+  cursor:default;
+}
+
+/* Snakeskin texture overlay */
+body::before{
+  content:'';
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  z-index:0;
+  opacity:0.035;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60'%3E%3Cellipse cx='30' cy='30' rx='28' ry='18' fill='none' stroke='%23c9a84c' stroke-width='0.8'/%3E%3Cellipse cx='30' cy='12' rx='14' ry='9' fill='none' stroke='%23c9a84c' stroke-width='0.6'/%3E%3Cellipse cx='30' cy='48' rx='14' ry='9' fill='none' stroke='%23c9a84c' stroke-width='0.6'/%3E%3Cellipse cx='10' cy='30' rx='8' ry='14' fill='none' stroke='%23c9a84c' stroke-width='0.6'/%3E%3Cellipse cx='50' cy='30' rx='8' ry='14' fill='none' stroke='%23c9a84c' stroke-width='0.6'/%3E%3C/svg%3E");
+  background-size:60px 60px;
+}
+
+/* Grain */
+body::after{
+  content:'';
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  z-index:0;
+  opacity:0.06;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* Ambient glow */
+.ambient{position:fixed;pointer-events:none;z-index:0}
+.ambient-1{top:-20%;right:-10%;width:700px;height:700px;border-radius:50%;background:radial-gradient(circle,rgba(201,168,76,0.04) 0%,transparent 65%)}
+.ambient-2{bottom:-20%;left:-10%;width:600px;height:600px;border-radius:50%;background:radial-gradient(circle,rgba(139,74,30,0.05) 0%,transparent 65%)}
+
+/* ─── HEADER ─── */
+.header{
+  position:sticky;top:0;z-index:100;
+  height:72px;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 2.5rem;
+  background:rgba(12,11,9,0.92);
+  backdrop-filter:blur(24px);
+  border-bottom:1px solid var(--border);
+  box-shadow:0 1px 40px rgba(0,0,0,0.6),0 0 0 0 rgba(201,168,76,0);
+}
+
+/* Snake border on header */
+.header::after{
+  content:'';position:absolute;bottom:-1px;left:0;right:0;height:1px;
+  background:linear-gradient(90deg,transparent,var(--gold),rgba(201,168,76,0.4),var(--gold),transparent);
+  opacity:0.5;
+}
+
+.logo{display:flex;align-items:center;gap:14px}
+.logo-emblem{
+  width:42px;height:42px;border-radius:4px;
+  background:linear-gradient(135deg,var(--surface3),var(--surface2));
+  border:1px solid rgba(201,168,76,0.35);
+  display:flex;align-items:center;justify-content:center;
+  font-size:1.3rem;
+  box-shadow:0 2px 16px rgba(201,168,76,0.15),inset 0 1px 0 rgba(201,168,76,0.1);
+  position:relative;overflow:hidden;
+}
+.logo-emblem::before{
+  content:'';position:absolute;inset:0;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40'%3E%3Cellipse cx='20' cy='20' rx='18' ry='12' fill='none' stroke='%23c9a84c' stroke-width='0.5' opacity='0.3'/%3E%3Cellipse cx='20' cy='8' rx='9' ry='6' fill='none' stroke='%23c9a84c' stroke-width='0.5' opacity='0.2'/%3E%3Cellipse cx='20' cy='32' rx='9' ry='6' fill='none' stroke='%23c9a84c' stroke-width='0.5' opacity='0.2'/%3E%3C/svg%3E");
+}
+.logo-name{
+  font-family:'Cormorant Garamond',serif;
+  font-size:1.45rem;font-weight:600;
+  color:var(--text);letter-spacing:.04em;
+  line-height:1;
+}
+.logo-name span{
+  color:var(--gold);font-style:italic;
+}
+.logo-sub{
+  font-family:'Tenor Sans',sans-serif;
+  font-size:.58rem;color:var(--muted);
+  letter-spacing:.2em;text-transform:uppercase;
+  margin-top:2px;
+}
+
+.header-right{display:flex;align-items:center;gap:.75rem}
+.date-tag{
+  font-family:'Montserrat',sans-serif;font-size:.62rem;font-weight:500;
+  color:var(--muted);letter-spacing:.08em;text-transform:uppercase;
+  background:var(--surface2);border:1px solid var(--border);
+  padding:5px 13px;border-radius:2px;
+}
+
+/* ─── MAIN ─── */
+.main{padding:1.75rem 2.5rem 0;position:relative;z-index:1}
+
+/* ─── TABS ─── */
+.tab-bar{
+  display:flex;gap:0;margin-bottom:1.5rem;
+  border-bottom:1px solid var(--border);
+  overflow-x:auto;
+}
+.tab-bar::-webkit-scrollbar{height:0}
+.tab-btn{
+  font-family:'Tenor Sans',sans-serif;font-size:.72rem;
+  letter-spacing:.15em;text-transform:uppercase;
+  padding:12px 22px;border:none;background:transparent;
+  color:var(--muted);cursor:pointer;transition:all .2s;
+  border-bottom:2px solid transparent;margin-bottom:-1px;
+  white-space:nowrap;
+}
+.tab-btn:hover{color:var(--text2)}
+.tab-btn.active{color:var(--gold);border-bottom-color:var(--gold)}
+.tab-content{display:none}
+.tab-content.active{display:block}
+
+/* ─── CARDS ─── */
+.card{
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:3px;
+  padding:1.25rem 1.5rem;
+  margin-bottom:1rem;
+  position:relative;
+  overflow:hidden;
+  transition:border-color .2s,box-shadow .2s;
+}
+.card::before{
+  content:'';position:absolute;inset:0;pointer-events:none;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80'%3E%3Cellipse cx='40' cy='40' rx='37' ry='24' fill='none' stroke='%23c9a84c' stroke-width='0.4' opacity='0.06'/%3E%3Cellipse cx='40' cy='16' rx='18' ry='12' fill='none' stroke='%23c9a84c' stroke-width='0.4' opacity='0.04'/%3E%3Cellipse cx='40' cy='64' rx='18' ry='12' fill='none' stroke='%23c9a84c' stroke-width='0.4' opacity='0.04'/%3E%3C/svg%3E");
+  background-size:80px 80px;
+  opacity:1;
+}
+.card:hover{border-color:rgba(201,168,76,0.25);box-shadow:0 4px 32px rgba(0,0,0,0.4),0 0 0 1px rgba(201,168,76,0.08)}
+.card-title{
+  font-family:'Cormorant Garamond',serif;font-size:1.1rem;font-weight:600;
+  color:var(--text);letter-spacing:.02em;
+  margin-bottom:.85rem;display:flex;align-items:center;gap:.5rem;
+  position:relative;
+}
+.card-title::after{content:'';position:absolute;bottom:-6px;left:0;width:30px;height:1px;background:linear-gradient(90deg,var(--gold),transparent)}
+
+/* Gold divider */
+.divider{height:1px;background:linear-gradient(90deg,transparent,rgba(201,168,76,0.3),transparent);margin:.75rem 0}
+
+/* ─── GRID ─── */
+.cols-2{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-bottom:1rem}
+.cols-3{display:grid;grid-template-columns:2fr 1.8fr 1.2fr;gap:1rem;margin-bottom:1rem}
+
+/* ─── FORM ─── */
+.field-label{
+  font-family:'Tenor Sans',sans-serif;font-size:.6rem;
+  color:var(--muted);text-transform:uppercase;letter-spacing:.12em;
+  margin-bottom:.3rem;
+}
+.inp{
+  font-family:'Montserrat',sans-serif;font-size:.75rem;font-weight:400;
+  padding:8px 12px;
+  border:1px solid var(--border);border-radius:2px;
+  background:rgba(12,11,9,0.7);color:var(--text);width:100%;
+  transition:border-color .2s,box-shadow .2s;
+}
+.inp:focus{outline:none;border-color:rgba(201,168,76,0.4);box-shadow:0 0 0 3px rgba(201,168,76,0.06)}
+.inp::placeholder{color:var(--dim)}
+select.inp{cursor:pointer}
+
+/* ─── BUTTONS ─── */
+.btn{
+  font-family:'Tenor Sans',sans-serif;font-size:.65rem;letter-spacing:.12em;text-transform:uppercase;
+  padding:7px 18px;border-radius:2px;
+  border:1px solid var(--border);background:transparent;color:var(--text2);
+  cursor:pointer;transition:all .18s;display:inline-flex;align-items:center;gap:5px;
+}
+.btn:hover{border-color:var(--gold);color:var(--gold);background:var(--gold-dim)}
+.btn:active{transform:scale(.97)}
+.btn-gold{
+  background:linear-gradient(135deg,rgba(201,168,76,0.18),rgba(201,168,76,0.06));
+  border-color:rgba(201,168,76,0.4);color:var(--gold);
+}
+.btn-gold:hover{background:linear-gradient(135deg,rgba(201,168,76,0.28),rgba(201,168,76,0.12));box-shadow:0 2px 16px rgba(201,168,76,0.2)}
+.btn:disabled{opacity:.35;cursor:default;transform:none!important}
+
+/* ─── CHIPS ─── */
+.chips{display:flex;gap:.4rem;flex-wrap:wrap;margin-bottom:.85rem}
+.chip{
+  font-family:'Tenor Sans',sans-serif;font-size:.6rem;letter-spacing:.1em;text-transform:uppercase;
+  padding:5px 14px;border-radius:1px;
+  border:1px solid var(--border);background:transparent;color:var(--muted);cursor:pointer;transition:all .18s;
+}
+.chip:hover{border-color:rgba(201,168,76,0.3);color:var(--text2)}
+.chip.active{background:var(--gold-dim);border-color:rgba(201,168,76,0.45);color:var(--gold)}
+
+/* ─── LOG ITEMS ─── */
+.log-item{
+  display:flex;align-items:flex-start;gap:.7rem;
+  padding:.65rem .8rem;
+  border-left:2px solid var(--dim);
+  background:rgba(12,11,9,0.5);
+  margin-bottom:.3rem;
+  position:relative;transition:border-color .15s,background .15s;
+}
+.log-item:hover{border-left-color:var(--gold);background:rgba(201,168,76,0.03)}
+.log-date{font-family:'Montserrat',sans-serif;font-size:.62rem;font-weight:500;color:var(--muted);min-width:75px;padding-top:1px;letter-spacing:.04em}
+.log-detail{font-size:.76rem;color:var(--text2);line-height:1.5;flex:1}
+.log-detail b{color:var(--gold2);font-weight:500}
+.log-del{position:absolute;right:8px;top:7px;background:none;border:none;color:var(--dim);cursor:pointer;font-size:.8rem;transition:color .15s}
+.log-del:hover{color:var(--rose)}
+
+/* ─── GOALS ─── */
+.goal-item{display:flex;align-items:center;gap:.55rem;padding:.5rem .7rem;border-left:2px solid var(--dim);background:rgba(12,11,9,0.5);margin-bottom:.3rem}
+.goal-item input[type="checkbox"]{accent-color:var(--gold);width:14px;height:14px;cursor:pointer}
+.goal-text{font-size:.77rem;color:var(--text2);flex:1}
+.goal-text.done{text-decoration:line-through;color:var(--dim)}
+.goal-del{background:none;border:none;color:var(--dim);cursor:pointer;font-size:.8rem;transition:color .15s}
+.goal-del:hover{color:var(--rose)}
+
+/* ─── SCROLL ─── */
+.scroll-area{max-height:300px;overflow-y:auto;scrollbar-width:thin;scrollbar-color:rgba(201,168,76,0.2) transparent}
+.scroll-area::-webkit-scrollbar{width:3px}
+.scroll-area::-webkit-scrollbar-thumb{background:rgba(201,168,76,0.2);border-radius:2px}
+.hist-group{margin-bottom:.75rem}
+.hist-label{font-family:'Tenor Sans',sans-serif;font-size:.6rem;color:var(--muted);text-transform:uppercase;letter-spacing:.1em;padding-bottom:.25rem;border-bottom:1px solid var(--border);margin-bottom:.3rem}
+
+/* ─── STATS ─── */
+.stat-row{display:flex;gap:.6rem;flex-wrap:wrap;margin-bottom:.85rem}
+.stat-pill{background:var(--surface2);border:1px solid var(--border);padding:.5rem .85rem;text-align:center;border-top:2px solid rgba(201,168,76,0.25)}
+.stat-val{font-family:'Cormorant Garamond',serif;font-size:1.15rem;font-weight:600;color:var(--text)}
+.stat-lbl{font-family:'Tenor Sans',sans-serif;font-size:.56rem;color:var(--muted);text-transform:uppercase;letter-spacing:.1em;margin-top:2px}
+
+/* ─── MARKET CARDS ─── */
+.mkt-strip{display:flex;gap:.6rem;overflow-x:auto;padding-bottom:.5rem;margin-bottom:.75rem;scrollbar-width:none}
+.mkt-strip::-webkit-scrollbar{display:none}
+.idx-card{
+  background:var(--surface2);border:1px solid var(--border);
+  padding:.7rem 1rem;text-align:center;min-width:125px;flex-shrink:0;
+  transition:all .18s;border-top:2px solid rgba(201,168,76,0.3);
+  position:relative;overflow:hidden;
+}
+.idx-card::before{content:'';position:absolute;inset:0;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40'%3E%3Cellipse cx='20' cy='20' rx='18' ry='12' fill='none' stroke='%23c9a84c' stroke-width='0.4' opacity='0.08'/%3E%3C/svg%3E");background-size:40px 40px;}
+.idx-card:hover{border-color:rgba(201,168,76,0.35);transform:translateY(-2px);box-shadow:0 8px 24px rgba(0,0,0,0.4)}
+.idx-name{font-family:'Tenor Sans',sans-serif;font-size:.58rem;color:var(--muted);text-transform:uppercase;letter-spacing:.1em;position:relative}
+.idx-price{font-family:'Cormorant Garamond',serif;font-size:1.15rem;font-weight:600;color:var(--text);margin:.15rem 0;position:relative}
+.idx-chg{font-family:'Montserrat',sans-serif;font-size:.65rem;font-weight:500;position:relative}
+.c-green{color:#8fbe74}.c-red{color:var(--rose)}
+
+/* ─── WATCHLIST ─── */
+.wl-item{display:flex;align-items:center;gap:.6rem;padding:.6rem .75rem;border-left:2px solid var(--dim);background:rgba(12,11,9,0.5);margin-bottom:.35rem;position:relative;transition:all .15s}
+.wl-item:hover{border-left-color:var(--gold);background:rgba(201,168,76,0.03)}
+.wl-tk{font-family:'Cormorant Garamond',serif;font-size:1rem;font-weight:600;color:var(--gold);min-width:52px}
+.wl-price{font-family:'Cormorant Garamond',serif;font-size:.95rem;font-weight:600;color:var(--text)}
+.wl-meta{font-family:'Montserrat',sans-serif;font-size:.6rem;color:var(--muted)}
+.wl-del{position:absolute;right:8px;top:7px;background:none;border:none;color:var(--dim);cursor:pointer;font-size:.8rem}
+.wl-del:hover{color:var(--rose)}
+.wl-ask-btn{font-family:'Tenor Sans',sans-serif;font-size:.6rem;letter-spacing:.08em;text-transform:uppercase;padding:3px 10px;border:1px solid var(--border);color:var(--muted);background:transparent;cursor:pointer;margin-top:.3rem;transition:all .15s}
+.wl-ask-btn:hover{border-color:rgba(201,168,76,0.3);color:var(--gold)}
+
+/* ─── AI CARD ─── */
+.ai-badge{font-family:'Tenor Sans',sans-serif;font-size:.55rem;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);background:var(--gold-dim);border:1px solid rgba(201,168,76,0.2);padding:2px 9px;display:inline-flex;align-items:center;gap:3px}
+.ai-card{background:rgba(12,11,9,0.6);border:1px solid rgba(201,168,76,0.15);padding:.9rem 1.05rem;margin-top:.5rem;position:relative}
+.ai-card .ai-badge{position:absolute;top:8px;right:8px}
+.ai-card p{font-size:.77rem;color:var(--text2);line-height:1.65}
+
+/* ─── CHARTS ─── */
+.chart-box{background:rgba(12,11,9,0.6);border:1px solid var(--border);padding:.7rem;margin-bottom:.65rem}
+.chart-box canvas{width:100%;display:block}
+.chart-lbl{font-family:'Tenor Sans',sans-serif;font-size:.58rem;color:var(--muted);text-transform:uppercase;letter-spacing:.1em;margin-bottom:.35rem}
+
+/* ─── LESSON CARD ─── */
+.lesson-card{
+  background:linear-gradient(160deg,rgba(30,27,19,0.9),rgba(22,20,15,0.9));
+  border:1px solid rgba(201,168,76,0.2);
+  border-top:2px solid rgba(201,168,76,0.4);
+  padding:.95rem 1.1rem;margin-bottom:.75rem;
+  position:relative;overflow:hidden;
+}
+.lesson-card::before{content:'';position:absolute;inset:0;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60'%3E%3Cellipse cx='30' cy='30' rx='27' ry='17' fill='none' stroke='%23c9a84c' stroke-width='0.4' opacity='0.06'/%3E%3C/svg%3E");background-size:60px 60px;}
+.lesson-card h4{font-family:'Cormorant Garamond',serif;font-size:1.05rem;font-weight:600;color:var(--gold2);margin-bottom:.35rem;position:relative}
+.lesson-card p{font-size:.77rem;color:var(--text2);line-height:1.6;margin-bottom:.35rem;position:relative}
+.lesson-lbl{font-family:'Tenor Sans',sans-serif;font-size:.58rem;color:var(--muted);text-transform:uppercase;letter-spacing:.1em;margin-bottom:.1rem;position:relative}
+.lesson-example{background:rgba(201,168,76,0.07);border-left:2px solid rgba(201,168,76,0.4);padding:.4rem .75rem;font-size:.76rem;color:var(--gold2);margin:.2rem 0 .4rem;font-style:italic;position:relative}
+
+/* ─── NEWS ─── */
+.news-lbl{font-family:'Tenor Sans',sans-serif;font-size:.58rem;color:var(--gold);text-transform:uppercase;letter-spacing:.1em;margin:.45rem 0 .15rem}
+.news-text{font-size:.76rem;color:var(--text2);line-height:1.6;margin-bottom:.35rem}
+
+/* ─── BULLETS ─── */
+.bullet-item{font-size:.76rem;color:var(--text2);padding:.3rem 0;border-bottom:1px solid var(--border);line-height:1.5}
+.bullet-item:last-child{border-bottom:none}
+.bullet-item::before{content:'◆ ';color:var(--gold);font-size:.5rem;vertical-align:middle}
+
+/* ─── MILESTONES ─── */
+.ms-track{padding-left:28px;position:relative;margin:.5rem 0}
+.ms-track::before{content:'';position:absolute;left:11px;top:0;bottom:0;width:1px;background:linear-gradient(180deg,var(--gold),rgba(201,168,76,0.1));opacity:0.3}
+.ms-item{position:relative;display:flex;align-items:center;gap:.75rem;padding:.45rem 0}
+.ms-dot{width:22px;height:22px;border-radius:50%;position:absolute;left:-28px;display:flex;align-items:center;justify-content:center;font-size:.6rem;border:2px solid var(--bg);z-index:2}
+.ms-done{background:var(--gold);color:var(--bg)}
+.ms-next{background:var(--bg);border:2px solid var(--gold);animation:pls 2s infinite}
+.ms-locked{background:var(--surface2);color:var(--dim)}
+@keyframes pls{0%,100%{box-shadow:0 0 0 0 rgba(201,168,76,0.3)}50%{box-shadow:0 0 0 6px rgba(201,168,76,0)}}
+.ms-info{flex:1}
+.ms-label{font-size:.79rem;font-weight:500;color:var(--text2)}
+.ms-reward{font-size:.67rem;color:var(--muted);font-style:italic}
+.ms-mrr{font-family:'Cormorant Garamond',serif;font-size:.82rem;color:var(--muted)}
+
+/* ─── FINANCE ─── */
+.fin-table{width:100%;border-collapse:collapse;font-size:.74rem}
+.fin-table th{font-family:'Tenor Sans',sans-serif;font-size:.58rem;color:var(--muted);text-transform:uppercase;letter-spacing:.1em;padding:.45rem .5rem;text-align:left;border-bottom:1px solid var(--border)}
+.fin-table td{padding:.42rem .5rem;border-bottom:1px solid rgba(201,168,76,0.05);color:var(--text2)}
+.fin-rev td:nth-child(2){color:#8fbe74;font-weight:500}
+.fin-exp td:nth-child(2){color:var(--rose);font-weight:500}
+.summary-strip{display:flex;gap:.85rem;flex-wrap:wrap;padding:.65rem 1rem;background:rgba(12,11,9,0.7);border:1px solid var(--border);border-top:2px solid rgba(201,168,76,0.2);margin-bottom:.85rem}
+.s-item{font-family:'Montserrat',sans-serif;font-size:.73rem;font-weight:500}
+
+/* ─── IDEAS ─── */
+.idea-item{display:flex;align-items:center;gap:.5rem;padding:.5rem .7rem;border-left:2px solid var(--dim);background:rgba(12,11,9,0.5);margin-bottom:.3rem;transition:all .15s}
+.idea-item:hover{border-left-color:var(--gold)}
+.idea-item span{flex:1;font-size:.78rem;color:var(--text2);line-height:1.4}
+.idea-del{background:none;border:none;color:var(--dim);cursor:pointer;font-size:.8rem}
+.idea-del:hover{color:var(--rose)}
+
+/* ─── CALENDAR ─── */
+.cal-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:1rem}
+.cal-header h3{font-family:'Cormorant Garamond',serif;font-size:1.1rem;font-weight:600;color:var(--text);letter-spacing:.03em}
+.cal-nav{display:flex;align-items:center;gap:.5rem}
+.cal-nav button{background:transparent;border:1px solid var(--border);color:var(--gold);width:30px;height:30px;cursor:pointer;font-size:.9rem;display:flex;align-items:center;justify-content:center;transition:all .15s}
+.cal-nav button:hover{border-color:var(--gold);background:var(--gold-dim)}
+.cal-nav span{font-family:'Tenor Sans',sans-serif;font-size:.75rem;color:var(--text2);min-width:150px;text-align:center;text-transform:uppercase;letter-spacing:.1em}
+.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:3px}
+.cal-day-label{text-align:center;font-family:'Tenor Sans',sans-serif;font-size:.58rem;color:var(--dim);padding:.35rem 0;text-transform:uppercase;letter-spacing:.08em}
+.cal-day{position:relative;min-height:65px;background:rgba(12,11,9,0.5);border:1px solid var(--border);padding:.3rem;cursor:pointer;transition:all .15s}
+.cal-day:hover{background:rgba(201,168,76,0.05);border-color:rgba(201,168,76,0.25)}
+.cal-day.empty{background:transparent;border-color:transparent;cursor:default}
+.cal-day.empty:hover{background:transparent;border-color:transparent}
+.cal-day.today{border-color:rgba(201,168,76,0.4);background:rgba(201,168,76,0.05)}
+.day-num{font-family:'Montserrat',sans-serif;font-size:.65rem;color:var(--muted);font-weight:500}
+.cal-day.today .day-num{color:var(--gold);font-weight:600}
+.cal-dots{display:flex;gap:2px;flex-wrap:wrap;padding-top:3px}
+.cal-dot{width:6px;height:6px;border-radius:50%}
+.cal-dot-Tutoring{background:#6b9fc9}
+.cal-dot-Lift{background:#c9a227}
+.cal-dot-Cardio{background:#8fbe74}
+.cal-dot-Hoop{background:#c084fc}
+.cal-dot-Study{background:#c9a84c}
+.cal-dot-Tennis{background:#38bda0}
+.cal-dot-Pickleball{background:#f97316}
+.cal-dot-Yoga{background:#f472b6}
+.cal-legend{display:flex;gap:.65rem;flex-wrap:wrap;margin-top:.85rem}
+.cal-legend-item{display:flex;align-items:center;gap:4px;font-family:'Tenor Sans',sans-serif;font-size:.6rem;color:var(--muted);text-transform:uppercase;letter-spacing:.07em}
+
+/* ─── MODALS ─── */
+.modal-overlay{display:none;position:fixed;inset:0;z-index:300;background:rgba(0,0,0,.75);backdrop-filter:blur(10px);align-items:center;justify-content:center;padding:1rem}
+.modal-overlay.open{display:flex}
+.modal{
+  background:linear-gradient(160deg,#18160e,#0f0e09);
+  border:1px solid rgba(201,168,76,0.25);
+  border-top:2px solid rgba(201,168,76,0.5);
+  padding:1.5rem;max-width:460px;width:100%;
+  color:var(--text);
+  box-shadow:0 24px 80px rgba(0,0,0,.7),0 0 40px rgba(201,168,76,0.05);
+  position:relative;overflow:hidden;
+}
+.modal::before{content:'';position:absolute;inset:0;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80'%3E%3Cellipse cx='40' cy='40' rx='37' ry='24' fill='none' stroke='%23c9a84c' stroke-width='0.4' opacity='0.04'/%3E%3C/svg%3E");background-size:80px 80px;pointer-events:none;}
+.modal h3{font-family:'Cormorant Garamond',serif;font-size:1.1rem;font-weight:600;color:var(--text);margin-bottom:.8rem;position:relative}
+.cal-modal-entries{max-height:230px;overflow-y:auto;margin-bottom:.8rem;position:relative}
+.cal-entry{display:flex;align-items:center;gap:.5rem;padding:.45rem .65rem;background:rgba(12,11,9,0.7);border:1px solid var(--border);margin-bottom:.3rem}
+.cal-type-badge{font-family:'Tenor Sans',sans-serif;font-size:.58rem;letter-spacing:.08em;text-transform:uppercase;padding:2px 8px;color:#0c0b09;font-weight:600}
+.cal-entry-detail{font-size:.76rem;color:var(--text2);flex:1}
+.cal-entry-del{background:none;border:none;color:var(--dim);cursor:pointer;font-size:.8rem}
+.cal-entry-del:hover{color:var(--rose)}
+
+/* milestone modal */
+.ms-modal{background:linear-gradient(160deg,#1e1a10,#0f0e09);border:1px solid rgba(201,168,76,0.3);border-top:3px solid var(--gold);padding:2rem;max-width:420px;width:100%;text-align:center;box-shadow:0 24px 80px rgba(0,0,0,.7),0 0 60px rgba(201,168,76,0.1);position:relative;overflow:hidden}
+.ms-modal::before{content:'';position:absolute;inset:0;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60'%3E%3Cellipse cx='30' cy='30' rx='27' ry='17' fill='none' stroke='%23c9a84c' stroke-width='0.5' opacity='0.07'/%3E%3C/svg%3E");background-size:60px 60px;pointer-events:none;}
+.ms-modal h3{font-family:'Cormorant Garamond',serif;font-size:1.5rem;font-weight:600;color:var(--gold2);margin-bottom:.7rem;position:relative}
+.ms-modal p{font-size:.82rem;line-height:1.65;color:var(--text2);margin-bottom:1.1rem;position:relative}
+.ms-modal button{background:linear-gradient(135deg,rgba(201,168,76,0.2),rgba(201,168,76,0.06));border:1px solid rgba(201,168,76,0.35);color:var(--gold);font-family:'Tenor Sans',sans-serif;letter-spacing:.12em;text-transform:uppercase;padding:.55rem 1.6rem;cursor:pointer;font-size:.65rem;transition:all .15s}
+.ms-modal button:hover{background:rgba(201,168,76,0.2);transform:translateY(-1px)}
+
+/* ak fields */
+.ak-field{display:flex;align-items:center;gap:.5rem;font-size:.77rem;color:var(--text2)}
+.ak-field b{font-family:'Tenor Sans',sans-serif;font-size:.62rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);white-space:nowrap}
+.ak-field input{width:90px;font-size:.77rem;padding:5px 9px;border:1px solid var(--border);background:rgba(12,11,9,0.7);color:var(--text);font-family:'Montserrat',sans-serif}
+.ak-derived{font-family:'Cormorant Garamond',serif;font-size:1.1rem;font-weight:600;color:var(--gold2)}
+
+/* settings */
+.settings-bar{background:var(--surface);border:1px solid var(--border);padding:.8rem 1.1rem;margin-bottom:1rem;display:none}
+.settings-bar.open{display:block}
+
+/* loading */
+@keyframes pulse-load{0%,100%{opacity:1}50%{opacity:.3}}
+.loading{animation:pulse-load 1.6s ease-in-out infinite}
+
+/* bet cards */
+.bet-card{background:rgba(12,11,9,0.6);border:1px solid var(--border);border-left:2px solid var(--dim);padding:.75rem .9rem;margin-bottom:.4rem;transition:all .15s;position:relative}
+.bet-card:hover{border-left-color:var(--gold)}
+.bet-title{font-size:.8rem;font-weight:500;color:var(--text2);margin-bottom:.2rem}
+.bet-meta{font-family:'Montserrat',sans-serif;font-size:.62rem;color:var(--muted)}
+.bet-payout{font-family:'Cormorant Garamond',serif;font-size:1rem;font-weight:600}
+.bet-won{color:#8fbe74}.bet-lost{color:var(--rose)}.bet-pending{color:var(--gold)}
+
+/* gold ornament */
+.ornament{text-align:center;color:var(--gold);opacity:0.3;font-size:.7rem;letter-spacing:.5em;margin:.5rem 0}
+
+@media(max-width:900px){.cols-2,.cols-3{grid-template-columns:1fr}}
+@media(max-width:640px){.main{padding:1rem 1rem 0}.cal-day{min-height:45px}.tab-btn{padding:10px 14px;font-size:.65rem}}
+</style>
+</head>
+<body>
+
+<div class="ambient ambient-1"></div>
+<div class="ambient ambient-2"></div>
+
+<div class="header">
+  <div class="logo">
+    <div class="logo-emblem">🐍</div>
+    <div>
+      <div class="logo-name">Lucas' <span>Life</span></div>
+      <div class="logo-sub">Personal Command Center</div>
+    </div>
+  </div>
+  <div class="header-right">
+    <div class="date-tag" id="header-date"></div>
+    <button class="btn" onclick="exportData()" title="Export all your data as a backup file">⬇ Export</button>
+    <label class="btn" style="cursor:pointer" title="Import previously exported data">⬆ Import<input type="file" accept=".json" onchange="importData(event)" style="display:none"></label>
+    <button class="btn" onclick="document.querySelector('.settings-bar').classList.toggle('open')">⚙ Settings</button>
+  </div>
+</div>
+
+<div class="main">
+
+  <div class="settings-bar" id="settings-bar">
+    <div style="display:flex;flex-direction:column;gap:.75rem">
+      <div style="display:flex;align-items:center;gap:.5rem;flex-wrap:wrap">
+        <span class="field-label" style="margin:0;min-width:130px">Gemini AI Key:</span>
+        <input id="gemini-key-input" type="password" placeholder="AIzaSy... (free at aistudio.google.com)" class="inp" style="flex:1;min-width:200px">
+        <button class="btn btn-gold" onclick="saveGeminiKey()">Save</button>
+        <span id="gemini-key-status" style="font-family:'Montserrat',sans-serif;font-size:.65rem;color:var(--muted)"></span>
+      </div>
+      <div style="height:1px;background:var(--border)"></div>
+      <div style="display:flex;align-items:center;gap:.5rem;flex-wrap:wrap">
+        <span class="field-label" style="margin:0;min-width:130px">NewsAPI Key:</span>
+        <input id="newsapi-key-input" type="password" placeholder="NewsAPI.org key (free)" class="inp" style="flex:1;min-width:200px">
+        <button class="btn btn-gold" onclick="saveNewsApiKey()">Save</button>
+        <span id="newsapi-key-status" style="font-family:'Montserrat',sans-serif;font-size:.65rem;color:var(--muted)"></span>
+      </div>
+      <div style="height:1px;background:var(--border)"></div>
+      <div style="display:flex;align-items:center;gap:.5rem;flex-wrap:wrap">
+        <span class="field-label" style="margin:0;min-width:130px">Polygon.io Key:</span>
+        <input id="polygon-key-input" type="password" placeholder="Polygon.io API key (for live stocks)..." class="inp" style="flex:1;min-width:200px">
+        <button class="btn btn-gold" onclick="savePolygonKey()">Save</button>
+        <span id="polygon-key-status" style="font-family:'Montserrat',sans-serif;font-size:.65rem;color:var(--muted)"></span>
+        <a href="https://polygon.io" target="_blank" style="font-family:'Tenor Sans',sans-serif;font-size:.6rem;color:var(--gold);text-decoration:none;letter-spacing:.06em;text-transform:uppercase;opacity:.7">Get free key ↗</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="tab-bar">
+    <button class="tab-btn active" onclick="switchTab('activities',this)">Activities</button>
+    <button class="tab-btn" onclick="switchTab('calendar',this)">Calendar</button>
+    <button class="tab-btn" onclick="switchTab('school',this)">School</button>
+    <button class="tab-btn" onclick="switchTab('fitness',this)">Fitness</button>
+    <button class="tab-btn" onclick="switchTab('goals',this)">Goals</button>
+    <button class="tab-btn" onclick="switchTab('betting',this)">Betting</button>
+    <button class="tab-btn" onclick="switchTab('markets',this)">Markets</button>
+    <button class="tab-btn" onclick="switchTab('finances',this)">Finances</button>
+    <button class="tab-btn" onclick="switchTab('ideas',this)">Ideas</button>
+  </div>
+
+  <!-- ===== ACTIVITIES ===== -->
+  <div class="tab-content active" id="tab-activities">
+    <div class="card">
+      <div class="card-title">Quick Log</div>
+      <div class="chips" id="act-chips">
+        <button class="chip" onclick="selectAct('Tutoring',this)">Tutoring</button>
+        <button class="chip" onclick="selectAct('Lift',this)">Lift</button>
+        <button class="chip" onclick="selectAct('Cardio',this)">Cardio</button>
+        <button class="chip" onclick="selectAct('Hoop',this)">Hoop</button>
+        <button class="chip" onclick="selectAct('Study',this)">Study</button>
+        <button class="chip" onclick="selectAct('Tennis',this)">Tennis</button>
+        <button class="chip" onclick="selectAct('Pickleball',this)">Pickleball</button>
+        <button class="chip" onclick="selectAct('Yoga',this)">Yoga</button>
+      </div>
+      <div style="display:flex;gap:.5rem;flex-wrap:wrap;align-items:flex-end">
+        <div style="flex:1;min-width:100px"><div class="field-label">Type</div><input id="act-type" class="inp" readonly placeholder="Select above..."></div>
+        <div style="width:95px"><div class="field-label">Duration (min)</div><input id="act-duration" type="number" class="inp" placeholder="60"></div>
+        <div style="width:120px"><div class="field-label">Date</div><input id="act-date" type="date" class="inp"></div>
+        <div style="flex:2;min-width:140px"><div class="field-label">Notes</div><input id="act-notes" class="inp" placeholder="Optional notes..."></div>
+        <button class="btn btn-gold" onclick="addActivity()">Log It</button>
+      </div>
+    </div>
+    <div class="card">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:.85rem">
+        <div class="card-title" style="margin-bottom:0">Activity Log</div>
+        <select id="act-filter" class="inp" style="width:auto;font-size:.7rem" onchange="renderActivities()">
+          <option value="all">All Types</option>
+          <option>Tutoring</option><option>Lift</option><option>Cardio</option>
+          <option>Hoop</option><option>Study</option><option>Tennis</option>
+          <option>Pickleball</option><option>Yoga</option>
+        </select>
+      </div>
+      <div id="activity-log" class="scroll-area" style="max-height:400px"></div>
+    </div>
+  </div>
+
+  <!-- ===== CALENDAR ===== -->
+  <div class="tab-content" id="tab-calendar">
+    <div class="card" style="overflow:visible">
+      <div class="cal-header">
+        <h3>Calendar</h3>
+        <div class="cal-nav">
+          <button onclick="calNav(-1)">←</button>
+          <span id="cal-month-label"></span>
+          <button onclick="calNav(1)">→</button>
+        </div>
+      </div>
+      <div class="cal-grid" id="cal-grid"></div>
+      <div class="ornament">◆ ◆ ◆</div>
+      <div class="cal-legend">
+        <div class="cal-legend-item"><div class="cal-dot cal-dot-Tutoring"></div>Tutoring</div>
+        <div class="cal-legend-item"><div class="cal-dot cal-dot-Lift"></div>Lift</div>
+        <div class="cal-legend-item"><div class="cal-dot cal-dot-Cardio"></div>Cardio</div>
+        <div class="cal-legend-item"><div class="cal-dot cal-dot-Hoop"></div>Hoop</div>
+        <div class="cal-legend-item"><div class="cal-dot cal-dot-Study"></div>Study</div>
+        <div class="cal-legend-item"><div class="cal-dot cal-dot-Tennis"></div>Tennis</div>
+        <div class="cal-legend-item"><div class="cal-dot cal-dot-Pickleball"></div>Pickleball</div>
+        <div class="cal-legend-item"><div class="cal-dot cal-dot-Yoga"></div>Yoga</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-overlay" id="cal-modal" onclick="if(event.target.id==='cal-modal')closeCalModal()">
+    <div class="modal">
+      <h3 id="cal-modal-title"></h3>
+      <div class="cal-modal-entries" id="cal-modal-entries"></div>
+      <div class="divider"></div>
+      <div class="field-label" style="margin-bottom:.4rem">Add Activity</div>
+      <div style="display:flex;gap:.35rem;flex-wrap:wrap;align-items:flex-end">
+        <select id="cal-add-type" class="inp" style="flex:1;min-width:110px">
+          <option value="">Type...</option>
+          <option>Tutoring</option><option>Lift</option><option>Cardio</option>
+          <option>Hoop</option><option>Study</option><option>Tennis</option><option>Pickleball</option><option>Yoga</option>
+        </select>
+        <input id="cal-add-duration" type="number" class="inp" placeholder="Min" style="width:65px">
+        <input id="cal-add-notes" class="inp" placeholder="Notes..." style="flex:2;min-width:100px">
+        <button class="btn btn-gold" onclick="calAddActivity()">Add</button>
+      </div>
+      <div style="text-align:right;margin-top:.85rem"><button class="btn" onclick="closeCalModal()">Close</button></div>
+    </div>
+  </div>
+
+  <!-- ===== FITNESS ===== -->
+  <div class="tab-content" id="tab-fitness">
+    <div class="cols-2">
+      <div class="card">
+        <div class="card-title">Hoop & Shootaround</div>
+        <div style="display:flex;flex-direction:column;gap:.45rem;margin-bottom:.85rem">
+          <div style="display:flex;gap:.4rem">
+            <div style="flex:1"><div class="field-label">Date</div><input id="hoop-date" type="date" class="inp"></div>
+            <div style="width:90px"><div class="field-label">Duration</div><input id="hoop-duration" type="number" class="inp" placeholder="60"></div>
+          </div>
+          <div><div class="field-label">Type</div><select id="hoop-type" class="inp"><option>Pickup Game</option><option>Shootaround</option><option>Drills</option></select></div>
+          <div><div class="field-label">Notes</div><input id="hoop-notes" class="inp" placeholder="How'd it go?"></div>
+          <button class="btn btn-gold" onclick="addHoop()" style="align-self:flex-start;margin-top:.2rem">Log Session</button>
+        </div>
+        <div class="field-label">History</div>
+        <div id="hoop-log" class="scroll-area"></div>
+      </div>
+      <div class="card">
+        <div class="card-title">Running</div>
+        <div style="display:flex;flex-direction:column;gap:.45rem;margin-bottom:.85rem">
+          <div style="display:flex;gap:.4rem">
+            <div style="flex:1"><div class="field-label">Date</div><input id="run-date" type="date" class="inp"></div>
+            <div style="width:80px"><div class="field-label">Miles</div><input id="run-dist" type="number" step="0.1" class="inp" placeholder="3.0"></div>
+            <div style="width:75px"><div class="field-label">Min</div><input id="run-dur" type="number" class="inp" placeholder="25"></div>
+          </div>
+          <div><div class="field-label">Notes</div><input id="run-notes" class="inp" placeholder="Route, how you felt..."></div>
+          <button class="btn btn-gold" onclick="addRun()" style="align-self:flex-start;margin-top:.2rem">Log Run</button>
+        </div>
+        <div class="field-label">History</div>
+        <div id="run-log" class="scroll-area"></div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-title">Tennis & Pickleball</div>
+      <div style="display:flex;gap:.4rem;flex-wrap:wrap;align-items:flex-end;margin-bottom:.85rem">
+        <div style="width:115px"><div class="field-label">Date</div><input id="tennis-date" type="date" class="inp"></div>
+        <div style="width:110px">
+          <div class="field-label">Sport</div>
+          <select id="tennis-sport" class="inp"><option>Tennis</option><option>Pickleball</option></select>
+        </div>
+        <div style="width:110px">
+          <div class="field-label">Format</div>
+          <select id="tennis-format" class="inp"><option>Singles</option><option>Doubles</option><option>Practice</option><option>Drills</option></select>
+        </div>
+        <div style="flex:1;min-width:120px"><div class="field-label">Opponent / Partner</div><input id="tennis-opponent" class="inp" placeholder="e.g. John D."></div>
+        <div style="width:110px"><div class="field-label">Score / Result</div><input id="tennis-score" class="inp" placeholder="6-3, 6-4 W"></div>
+        <div style="flex:2;min-width:150px"><div class="field-label">Notes</div><input id="tennis-notes" class="inp" placeholder="Serve %, patterns, what worked..."></div>
+        <button class="btn btn-gold" onclick="addTennis()">Log Match</button>
+      </div>
+      <div class="field-label">History</div>
+      <div id="tennis-log" class="scroll-area"></div>
+    </div>
+    <div class="card">
+      <div class="card-title">Workouts & Lifts</div>
+      <div style="display:flex;gap:.4rem;flex-wrap:wrap;align-items:flex-end;margin-bottom:.85rem">
+        <div style="width:115px"><div class="field-label">Date</div><input id="lift-date" type="date" class="inp"></div>
+        <div style="flex:1;min-width:140px"><div class="field-label">Workout Name</div><input id="lift-name" class="inp" placeholder="e.g. Upper Body Push"></div>
+        <div style="width:110px">
+          <div class="field-label">Type</div>
+          <select id="lift-type" class="inp">
+            <option>Chest / Push</option>
+            <option>Back / Pull</option>
+            <option>Legs</option>
+            <option>Shoulders</option>
+            <option>Arms</option>
+            <option>Full Body</option>
+            <option>Core</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div style="flex:2;min-width:200px"><div class="field-label">Exercises (comma-separated)</div><input id="lift-exercises" class="inp" placeholder="Bench 3×8 185lb, Incline DB 3×10..."></div>
+        <div style="width:90px"><div class="field-label">Duration (min)</div><input id="lift-duration" type="number" class="inp" placeholder="60"></div>
+        <div style="flex:1;min-width:130px"><div class="field-label">Notes</div><input id="lift-notes" class="inp" placeholder="PRs, how you felt..."></div>
+        <button class="btn btn-gold" onclick="addLift()">Log Workout</button>
+      </div>
+      <div class="field-label">History</div>
+      <div id="lift-log" class="scroll-area"></div>
+    </div>
+  </div>
+
+  <!-- ===== GOALS ===== -->
+  <div class="tab-content" id="tab-goals">
+    <div class="cols-2">
+      <div>
+        <div class="card">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:.75rem">
+            <div class="card-title" style="margin-bottom:0">Today's Goals</div>
+            <span style="font-family:'Montserrat',sans-serif;font-size:.62rem;color:var(--muted)" id="daily-date-label"></span>
+          </div>
+          <div style="display:flex;gap:.4rem;margin-bottom:.65rem">
+            <input id="daily-goal-input" class="inp" style="flex:1" placeholder="Add a goal for today..." onkeydown="if(event.key==='Enter')addDailyGoal()">
+            <button class="btn btn-gold" onclick="addDailyGoal()">Add</button>
+          </div>
+          <div id="daily-goals"></div>
+        </div>
+        <div class="card"><div class="field-label" style="margin-bottom:.5rem">Daily History</div><div id="daily-history" class="scroll-area"></div></div>
+      </div>
+      <div>
+        <div class="card">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:.75rem">
+            <div class="card-title" style="margin-bottom:0">Weekly Goals</div>
+            <span style="font-family:'Montserrat',sans-serif;font-size:.62rem;color:var(--muted)" id="weekly-date-label"></span>
+          </div>
+          <div style="display:flex;gap:.4rem;margin-bottom:.65rem">
+            <input id="weekly-goal-input" class="inp" style="flex:1" placeholder="Add a weekly goal..." onkeydown="if(event.key==='Enter')addWeeklyGoal()">
+            <button class="btn btn-gold" onclick="addWeeklyGoal()">Add</button>
+          </div>
+          <div id="weekly-goals"></div>
+        </div>
+        <div class="card"><div class="field-label" style="margin-bottom:.5rem">Weekly History</div><div id="weekly-history" class="scroll-area"></div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== BETTING ===== -->
+  <div class="tab-content" id="tab-betting">
+    <div class="cols-2">
+      <div>
+        <div class="card">
+          <div class="card-title">Log a Bet</div>
+          <div style="display:flex;flex-direction:column;gap:.5rem;margin-bottom:.85rem">
+            <div><div class="field-label">Description</div><input id="bet-desc" class="inp" placeholder="e.g. Maxey 7+ assists · Parlay leg"></div>
+            <div style="display:flex;gap:.4rem">
+              <div style="flex:1"><div class="field-label">Stake ($)</div><input id="bet-stake" type="number" step="0.01" class="inp" placeholder="5.00"></div>
+              <div style="flex:1"><div class="field-label">Potential Payout ($)</div><input id="bet-payout" type="number" step="0.01" class="inp" placeholder="42.00"></div>
+              <div style="flex:1"><div class="field-label">Date</div><input id="bet-date" type="date" class="inp"></div>
+            </div>
+            <div style="display:flex;gap:.4rem">
+              <div style="flex:1"><div class="field-label">Platform</div><select id="bet-platform" class="inp"><option>Kalshi</option><option>Other</option></select></div>
+              <div style="flex:1"><div class="field-label">Status</div><select id="bet-status" class="inp"><option value="pending">Pending</option><option value="won">Won</option><option value="lost">Lost</option></select></div>
+            </div>
+            <div><div class="field-label">Notes</div><input id="bet-notes" class="inp" placeholder="Parlay legs, reasoning..."></div>
+            <button class="btn btn-gold" onclick="addBet()" style="align-self:flex-start">Log Bet</button>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-title">Bankroll</div>
+          <div style="display:flex;gap:.4rem;align-items:flex-end;margin-bottom:.85rem">
+            <div style="flex:1"><div class="field-label">Current Bankroll ($)</div><input id="bankroll-input" type="number" step="0.01" class="inp" placeholder="25.38"></div>
+            <button class="btn btn-gold" onclick="saveBankroll()">Update</button>
+          </div>
+          <div class="stat-row" id="bet-stats"></div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-title">Bet History</div>
+        <div id="bet-log" class="scroll-area" style="max-height:550px"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== MARKETS ===== -->
+  <div class="tab-content" id="tab-markets">
+
+    <!-- Portfolio Section -->
+    <div class="card" style="margin-bottom:1rem">
+      <div style="display:flex;align-items:center;gap:.6rem;margin-bottom:.85rem;flex-wrap:wrap">
+        <div class="card-title" style="margin-bottom:0">Portfolio</div>
+        <button class="btn" onclick="refreshPortfolio()">↻ Refresh Prices</button>
+        <span id="portfolio-ts" style="font-family:'Montserrat',sans-serif;font-size:.6rem;color:var(--muted)"></span>
+        <div style="margin-left:auto;display:flex;gap:.75rem;align-items:center;flex-wrap:wrap">
+          <div style="text-align:right">
+            <div style="font-family:'Cormorant Garamond',serif;font-size:1.4rem;font-weight:600;color:var(--text)" id="port-total-value">$—</div>
+            <div style="font-family:'Tenor Sans',sans-serif;font-size:.58rem;color:var(--muted);text-transform:uppercase;letter-spacing:.1em">Total Value</div>
+          </div>
+          <div style="text-align:right">
+            <div style="font-family:'Cormorant Garamond',serif;font-size:1.4rem;font-weight:600" id="port-total-gain">$—</div>
+            <div style="font-family:'Tenor Sans',sans-serif;font-size:.58rem;color:var(--muted);text-transform:uppercase;letter-spacing:.1em">Total Gain / Loss</div>
+          </div>
+          <div style="text-align:right">
+            <div style="font-family:'Cormorant Garamond',serif;font-size:1.4rem;font-weight:600" id="port-total-pct">—%</div>
+            <div style="font-family:'Tenor Sans',sans-serif;font-size:.58rem;color:var(--muted);text-transform:uppercase;letter-spacing:.1em">Total Return</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Add holding -->
+      <div style="display:flex;gap:.4rem;flex-wrap:wrap;align-items:flex-end;margin-bottom:.85rem;padding:.75rem;background:rgba(12,11,9,0.5);border:1px solid var(--border)">
+        <div style="width:90px"><div class="field-label">Ticker</div><input id="port-ticker" class="inp" placeholder="AAPL" style="text-transform:uppercase" onkeydown="if(event.key==='Enter')addHolding()"></div>
+        <div style="width:90px"><div class="field-label">Shares</div><input id="port-shares" type="number" step="0.001" class="inp" placeholder="10"></div>
+        <div style="width:110px"><div class="field-label">Avg Cost / Share</div><input id="port-cost" type="number" step="0.01" class="inp" placeholder="150.00"></div>
+        <div style="flex:1;min-width:120px"><div class="field-label">Notes</div><input id="port-notes" class="inp" placeholder="Optional (e.g. bought Jan 2025)"></div>
+        <button class="btn btn-gold" onclick="addHolding()">Add Holding</button>
+      </div>
+
+      <!-- Holdings table -->
+      <div style="overflow-x:auto">
+        <table class="fin-table" style="min-width:600px">
+          <thead>
+            <tr>
+              <th>Ticker</th>
+              <th>Shares</th>
+              <th>Avg Cost</th>
+              <th>Current Price</th>
+              <th>Market Value</th>
+              <th>Gain / Loss</th>
+              <th>Return %</th>
+              <th>Day Change</th>
+              <th>Notes</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody id="portfolio-table-body">
+            <tr><td colspan="10" style="color:var(--muted);font-style:italic;font-size:.77rem;padding:.75rem .5rem">No holdings yet — add your first position above</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card">
+      <div style="display:flex;align-items:center;gap:.6rem;margin-bottom:.85rem">
+        <div class="card-title" style="margin-bottom:0">Market Overview</div>
+        <button class="btn" onclick="fetchMarkets(true)">↻ Refresh</button>
+        <span id="mkt-ts" style="font-family:'Montserrat',sans-serif;font-size:.6rem;color:var(--muted);margin-left:auto"></span>
+      </div>
+      <div class="mkt-strip" id="mkt-strip"></div>
+      <div id="market-mood" class="ai-card" style="display:none"><span class="ai-badge">✦ AI</span><p id="market-mood-text"></p></div>
+    </div>
+    <div class="cols-3">
+      <div>
+        <div class="card">
+          <div class="card-title">Watchlist</div>
+          <div id="watchlist"></div>
+          <div style="display:flex;gap:.4rem;margin-top:.75rem">
+            <input id="add-ticker" class="inp" style="flex:1" placeholder="Add ticker..." onkeydown="if(event.key==='Enter')addTicker()">
+            <button class="btn btn-gold" onclick="addTicker()">Add</button>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="card">
+          <div style="display:flex;align-items:center;gap:.5rem;margin-bottom:.85rem">
+            <div class="card-title" style="margin-bottom:0">Alpha & Risk</div>
+            <select id="chart-ticker" onchange="drawCharts()" class="inp" style="width:auto;font-size:.68rem"></select>
+          </div>
+          <div class="chart-box"><div class="chart-lbl">6-Month Price + Moving Averages</div><canvas id="chart-price" height="180"></canvas></div>
+          <div class="chart-box"><div class="chart-lbl">Daily Volatility Risk</div><canvas id="chart-vol" height="180"></canvas></div>
+          <div class="chart-box"><div class="chart-lbl">Performance vs S&P 500</div><canvas id="chart-alpha" height="180"></canvas></div>
+          <button class="btn" onclick="explainCharts()" id="explain-btn" style="width:100%;justify-content:center;padding:9px">✦ Explain These Charts</button>
+          <div id="chart-explanation"></div>
+        </div>
+      </div>
+      <div>
+        <div class="lesson-card" id="lesson-card">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:.5rem">
+            <span class="field-label" style="margin:0">Daily Lesson</span>
+            <button class="btn" onclick="fetchLesson(true)" style="font-size:.58rem">Next →</button>
+          </div>
+          <div id="lesson-body"><p class="loading" style="color:var(--muted);font-size:.77rem">Loading...</p></div>
+        </div>
+        <div class="card" style="margin-bottom:.75rem">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:.5rem">
+            <div class="card-title" style="margin-bottom:0;font-size:.95rem">World News</div>
+            <button class="btn" onclick="fetchNews(true)">↻</button>
+          </div>
+          <div id="news-body"><p style="font-size:.77rem;color:var(--muted)">Loading...</p></div>
+        </div>
+        <div class="card">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:.5rem">
+            <div class="card-title" style="margin-bottom:0;font-size:.95rem">Market Bullets</div>
+            <button class="btn" onclick="fetchBullets()">Today's</button>
+          </div>
+          <div id="bullets-body"><p style="font-size:.77rem;color:var(--muted)">Click for today's bullets</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== FINANCES ===== -->
+  <div class="tab-content" id="tab-finances">
+    <div class="card">
+      <div class="card-title">Finances</div>
+      <div style="display:grid;grid-template-columns:1fr 300px;gap:1rem">
+        <div>
+          <div class="summary-strip" id="fin-summary"></div>
+          <div style="max-height:320px;overflow-y:auto;margin-bottom:.85rem;border:1px solid var(--border)">
+            <table class="fin-table">
+              <thead><tr><th>Description</th><th>Amount</th><th>Type</th><th>Category</th><th>Date</th><th>Card</th><th></th></tr></thead>
+              <tbody id="fin-table-body"></tbody>
+            </table>
+          </div>
+          <div style="display:flex;gap:.35rem;flex-wrap:wrap;margin-bottom:.85rem;align-items:flex-end">
+            <input id="fin-desc" placeholder="Description" class="inp" style="flex:2;min-width:120px">
+            <input id="fin-amt" type="number" placeholder="$" class="inp" style="width:70px">
+            <select id="fin-type" class="inp"><option value="expense">Expense</option><option value="revenue">Revenue</option></select>
+            <select id="fin-cat" class="inp"><option>Personal</option><option>Other</option></select>
+            <input id="fin-date" type="date" class="inp" style="width:auto">
+            <select id="fin-card" class="inp"><option>Debit</option><option>Credit</option><option>Cash</option><option>Other</option></select>
+            <button class="btn btn-gold" onclick="addFinance()">Add Entry</button>
+          </div>
+          <div class="chart-box"><div class="chart-lbl">Monthly Net P&L</div><canvas id="chart-monthly" height="160"></canvas></div>
+        </div>
+        <div>
+          <div class="card" style="margin-bottom:.75rem">
+            <div class="field-label" style="margin-bottom:.6rem">Savings Goals</div>
+            <div style="display:flex;flex-direction:column;gap:.45rem;margin-bottom:.75rem">
+              <div class="ak-field"><b>Target:</b> $<input id="fin-savings-target" type="number" onblur="saveFinGoals()" onchange="saveFinGoals()" placeholder="0"></div>
+              <div class="ak-field"><b>Current:</b> $<input id="fin-savings-current" type="number" onblur="saveFinGoals()" onchange="saveFinGoals()" placeholder="0"></div>
+            </div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:.5rem">
+              <div style="text-align:center;background:var(--surface2);border:1px solid var(--border);border-top:2px solid rgba(201,168,76,0.25);padding:.5rem">
+                <div class="ak-derived" id="fin-savings-pct">0%</div>
+                <div class="field-label" style="margin:0">Progress</div>
+              </div>
+              <div style="text-align:center;background:var(--surface2);border:1px solid var(--border);border-top:2px solid rgba(201,168,76,0.25);padding:.5rem">
+                <div class="ak-derived" id="fin-monthly-net">$0</div>
+                <div class="field-label" style="margin:0">Monthly Net</div>
+              </div>
+            </div>
+          </div>
+          <div class="card">
+            <div class="field-label" style="margin-bottom:.5rem">Finance Notes</div>
+            <div style="display:flex;gap:.35rem;margin-bottom:.5rem">
+              <input id="fin-note-input" placeholder="Add a note..." class="inp" style="flex:1" onkeydown="if(event.key==='Enter')addFinNote()">
+              <button class="btn" onclick="addFinNote()">Add</button>
+            </div>
+            <div id="fin-notes" style="max-height:150px;overflow-y:auto"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== IDEAS ===== -->
+  <div class="tab-content" id="tab-ideas">
+    <div class="cols-2">
+      <div class="card">
+        <div class="card-title">Ideas Board</div>
+        <div style="display:flex;gap:.4rem;margin-bottom:.85rem">
+          <select id="idea-cat" class="inp" style="width:auto;font-size:.7rem">
+            <option>General</option><option>Career</option><option>Creative</option><option>Research</option><option>Business</option>
+          </select>
+          <input id="idea-input" class="inp" style="flex:1" placeholder="New idea..." onkeydown="if(event.key==='Enter')addIdea()">
+          <button class="btn btn-gold" onclick="addIdea()">Add</button>
+        </div>
+        <div id="ideas-list"></div>
+      </div>
+      <div class="card">
+        <div class="card-title">Quick Notes</div>
+        <div style="display:flex;gap:.4rem;margin-bottom:.85rem">
+          <input id="note-input" class="inp" style="flex:1" placeholder="Jot something down..." onkeydown="if(event.key==='Enter')addNote()">
+          <button class="btn btn-gold" onclick="addNote()">Add</button>
+        </div>
+        <div id="notes-list" class="scroll-area" style="max-height:400px"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== SCHOOL ===== -->
+  <div class="tab-content" id="tab-school">
+
+    <!-- GPA + Test Scores Overview -->
+    <div class="cols-2">
+      <!-- GPA -->
+      <div class="card">
+        <div class="card-title">Academic Standing</div>
+        <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:.6rem;margin-bottom:1rem">
+          <div style="text-align:center;background:var(--surface2);border:1px solid var(--border);border-top:2px solid rgba(201,168,76,0.35);padding:.65rem .5rem">
+            <div class="ak-derived" id="school-gpa-display">—</div>
+            <div class="field-label" style="margin:0">Unweighted GPA</div>
+          </div>
+          <div style="text-align:center;background:var(--surface2);border:1px solid var(--border);border-top:2px solid rgba(201,168,76,0.35);padding:.65rem .5rem">
+            <div class="ak-derived" id="school-wgpa-display">—</div>
+            <div class="field-label" style="margin:0">Weighted GPA</div>
+          </div>
+          <div style="text-align:center;background:var(--surface2);border:1px solid var(--border);border-top:2px solid rgba(201,168,76,0.35);padding:.65rem .5rem">
+            <div class="ak-derived" id="school-rank-display">—</div>
+            <div class="field-label" style="margin:0">Class Rank</div>
+          </div>
+        </div>
+        <div style="display:flex;gap:.5rem;flex-wrap:wrap;align-items:flex-end">
+          <div style="flex:1;min-width:90px"><div class="field-label">Unweighted GPA</div><input id="school-gpa" type="number" step="0.01" max="4.0" class="inp" placeholder="3.85" onblur="saveSchoolStats()" onchange="saveSchoolStats()"></div>
+          <div style="flex:1;min-width:90px"><div class="field-label">Weighted GPA</div><input id="school-wgpa" type="number" step="0.01" class="inp" placeholder="4.3" onblur="saveSchoolStats()" onchange="saveSchoolStats()"></div>
+          <div style="flex:1;min-width:90px"><div class="field-label">Class Rank</div><input id="school-rank" class="inp" placeholder="e.g. 12 / 280" onblur="saveSchoolStats()" onchange="saveSchoolStats()"></div>
+          <div style="flex:1;min-width:120px"><div class="field-label">School</div><input id="school-name" class="inp" placeholder="School name" onblur="saveSchoolStats()" onchange="saveSchoolStats()"></div>
+        </div>
+      </div>
+
+      <!-- Test Scores -->
+      <div class="card">
+        <div class="card-title">Test Scores</div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:.5rem;margin-bottom:.85rem">
+          <div style="background:var(--surface2);border:1px solid var(--border);border-top:2px solid rgba(201,168,76,0.25);padding:.65rem;text-align:center">
+            <div class="ak-derived" id="act-composite-display">—</div>
+            <div class="field-label" style="margin:0">ACT Composite</div>
+          </div>
+          <div style="background:var(--surface2);border:1px solid var(--border);border-top:2px solid rgba(201,168,76,0.25);padding:.65rem;text-align:center">
+            <div class="ak-derived" id="sat-total-display">—</div>
+            <div class="field-label" style="margin:0">SAT Total</div>
+          </div>
+        </div>
+        <div style="display:flex;gap:.5rem;flex-wrap:wrap;align-items:flex-end;margin-bottom:.65rem">
+          <div style="flex:1;min-width:80px"><div class="field-label">ACT Composite</div><input id="act-composite" type="number" max="36" class="inp" placeholder="34" onblur="saveTestScores()" onchange="saveTestScores()"></div>
+          <div style="flex:1;min-width:80px"><div class="field-label">ACT English</div><input id="act-english" type="number" max="36" class="inp" placeholder="35" onblur="saveTestScores()" onchange="saveTestScores()"></div>
+          <div style="flex:1;min-width:80px"><div class="field-label">ACT Math</div><input id="act-math" type="number" max="36" class="inp" placeholder="33" onblur="saveTestScores()" onchange="saveTestScores()"></div>
+          <div style="flex:1;min-width:80px"><div class="field-label">ACT Reading</div><input id="act-reading" type="number" max="36" class="inp" placeholder="35" onblur="saveTestScores()" onchange="saveTestScores()"></div>
+          <div style="flex:1;min-width:80px"><div class="field-label">ACT Science</div><input id="act-science" type="number" max="36" class="inp" placeholder="33" onblur="saveTestScores()" onchange="saveTestScores()"></div>
+        </div>
+        <div class="divider"></div>
+        <div style="display:flex;gap:.5rem;flex-wrap:wrap;align-items:flex-end;margin-top:.65rem">
+          <div style="flex:1;min-width:80px"><div class="field-label">SAT Total</div><input id="sat-total" type="number" max="1600" class="inp" placeholder="1480" onblur="saveTestScores()" onchange="saveTestScores()"></div>
+          <div style="flex:1;min-width:80px"><div class="field-label">SAT Math</div><input id="sat-math" type="number" max="800" class="inp" placeholder="740" onblur="saveTestScores()" onchange="saveTestScores()"></div>
+          <div style="flex:1;min-width:80px"><div class="field-label">SAT EBRW</div><input id="sat-ebrw" type="number" max="800" class="inp" placeholder="740" onblur="saveTestScores()" onchange="saveTestScores()"></div>
+          <div style="flex:1;min-width:80px"><div class="field-label">PSAT</div><input id="psat-score" type="number" max="1520" class="inp" placeholder="1400" onblur="saveTestScores()" onchange="saveTestScores()"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Courses & Grades -->
+    <div class="cols-2">
+      <div class="card">
+        <div class="card-title">Courses & Grades</div>
+        <div style="display:flex;gap:.4rem;flex-wrap:wrap;align-items:flex-end;margin-bottom:.85rem">
+          <div style="flex:2;min-width:130px"><div class="field-label">Course Name</div><input id="course-name" class="inp" placeholder="e.g. AP Calculus BC"></div>
+          <div style="width:90px">
+            <div class="field-label">Type</div>
+            <select id="course-type" class="inp">
+              <option value="AP">AP</option>
+              <option value="IB">IB</option>
+              <option value="Honors">Honors</option>
+              <option value="Regular">Regular</option>
+              <option value="Dual Enrollment">Dual Enroll</option>
+            </select>
+          </div>
+          <div style="width:75px"><div class="field-label">Grade</div><input id="course-grade" class="inp" placeholder="A / 96"></div>
+          <div style="width:85px">
+            <div class="field-label">Year</div>
+            <select id="course-year" class="inp">
+              <option value="Junior">Junior (11)</option>
+              <option value="Sophomore">Sophomore (10)</option>
+              <option value="Freshman">Freshman (9)</option>
+              <option value="Senior">Senior (12)</option>
+            </select>
+          </div>
+          <div style="width:90px">
+            <div class="field-label">Semester</div>
+            <select id="course-sem" class="inp">
+              <option value="Full Year">Full Year</option>
+              <option value="Semester 1">Semester 1</option>
+              <option value="Semester 2">Semester 2</option>
+            </select>
+          </div>
+          <button class="btn btn-gold" onclick="addCourse()">Add</button>
+        </div>
+        <!-- Filter by year -->
+        <div style="display:flex;gap:.35rem;margin-bottom:.65rem;flex-wrap:wrap">
+          <button class="chip active" id="course-filter-all" onclick="filterCourses('all',this)">All Years</button>
+          <button class="chip" onclick="filterCourses('Junior',this)">Junior</button>
+          <button class="chip" onclick="filterCourses('Sophomore',this)">Sophomore</button>
+          <button class="chip" onclick="filterCourses('Freshman',this)">Freshman</button>
+        </div>
+        <div id="course-list" class="scroll-area" style="max-height:380px"></div>
+      </div>
+
+      <!-- Extracurriculars & Awards -->
+      <div>
+        <div class="card" style="margin-bottom:1rem">
+          <div class="card-title">Extracurriculars</div>
+          <div style="display:flex;gap:.4rem;flex-wrap:wrap;align-items:flex-end;margin-bottom:.85rem">
+            <div style="flex:2;min-width:140px"><div class="field-label">Activity</div><input id="ec-name" class="inp" placeholder="e.g. Varsity Basketball"></div>
+            <div style="width:100px">
+              <div class="field-label">Category</div>
+              <select id="ec-cat" class="inp">
+                <option>Sports</option><option>Club</option><option>Leadership</option>
+                <option>Arts</option><option>Volunteer</option><option>Work</option><option>Other</option>
+              </select>
+            </div>
+            <div style="flex:1;min-width:100px"><div class="field-label">Role / Detail</div><input id="ec-role" class="inp" placeholder="Captain, 3 years..."></div>
+            <button class="btn btn-gold" onclick="addEC()">Add</button>
+          </div>
+          <div id="ec-list" class="scroll-area" style="max-height:200px"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">Honors & Awards</div>
+          <div style="display:flex;gap:.4rem;flex-wrap:wrap;align-items:flex-end;margin-bottom:.85rem">
+            <div style="flex:2;min-width:140px"><div class="field-label">Award</div><input id="award-name" class="inp" placeholder="e.g. National Merit Commended"></div>
+            <div style="width:95px">
+              <div class="field-label">Level</div>
+              <select id="award-level" class="inp">
+                <option>National</option><option>State</option><option>Regional</option><option>School</option>
+              </select>
+            </div>
+            <div style="width:85px"><div class="field-label">Year</div><input id="award-year" class="inp" placeholder="2025"></div>
+            <button class="btn btn-gold" onclick="addAward()">Add</button>
+          </div>
+          <div id="award-list" class="scroll-area" style="max-height:180px"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- College Planning -->
+    <div class="card">
+      <div class="card-title">College List</div>
+      <div style="display:flex;gap:.4rem;flex-wrap:wrap;align-items:flex-end;margin-bottom:.85rem">
+        <div style="flex:2;min-width:140px"><div class="field-label">College / University</div><input id="college-name" class="inp" placeholder="e.g. University of Michigan"></div>
+        <div style="width:100px">
+          <div class="field-label">Tier</div>
+          <select id="college-tier" class="inp">
+            <option value="Reach">Reach</option>
+            <option value="Target">Target</option>
+            <option value="Safety">Safety</option>
+            <option value="Dream">Dream</option>
+          </select>
+        </div>
+        <div style="width:130px">
+          <div class="field-label">Status</div>
+          <select id="college-status" class="inp">
+            <option value="Researching">Researching</option>
+            <option value="Visiting">Visiting</option>
+            <option value="Applied">Applied</option>
+            <option value="Accepted">Accepted</option>
+            <option value="Rejected">Rejected</option>
+            <option value="Waitlisted">Waitlisted</option>
+            <option value="Committed">Committed</option>
+          </select>
+        </div>
+        <div style="flex:1;min-width:120px"><div class="field-label">Notes</div><input id="college-notes" class="inp" placeholder="Avg GPA, major interest..."></div>
+        <button class="btn btn-gold" onclick="addCollege()">Add</button>
+      </div>
+      <div id="college-list"></div>
+    </div>
+
+    <!-- Deadlines & Notes -->
+    <div class="cols-2">
+      <div class="card">
+        <div class="card-title">Important Deadlines</div>
+        <div style="display:flex;gap:.4rem;flex-wrap:wrap;align-items:flex-end;margin-bottom:.85rem">
+          <div style="flex:2;min-width:140px"><div class="field-label">Deadline</div><input id="deadline-name" class="inp" placeholder="e.g. Common App EA deadline"></div>
+          <div style="width:130px"><div class="field-label">Date</div><input id="deadline-date" type="date" class="inp"></div>
+          <button class="btn btn-gold" onclick="addDeadline()">Add</button>
+        </div>
+        <div id="deadline-list" class="scroll-area" style="max-height:280px"></div>
+      </div>
+      <div class="card">
+        <div class="card-title">Academic Notes</div>
+        <div style="display:flex;gap:.4rem;margin-bottom:.85rem">
+          <input id="school-note-input" class="inp" style="flex:1" placeholder="Study plans, test prep notes, reminders..." onkeydown="if(event.key==='Enter')addSchoolNote()">
+          <button class="btn btn-gold" onclick="addSchoolNote()">Add</button>
+        </div>
+        <div id="school-notes-list" class="scroll-area" style="max-height:280px"></div>
+      </div>
+    </div>
+
+  </div>
+
+</div><!-- /main -->
+
+<div class="modal-overlay" id="ms-modal" onclick="if(event.target.id==='ms-modal')dismissMs()">
+  <div class="ms-modal"><h3 id="ms-modal-title">Milestone Reached</h3><p id="ms-modal-body"></p><button onclick="dismissMs()">Acknowledged</button></div>
+</div>
+
+<script>
+// ─── STATE ──────────────────────────────────────────────────────────────────
+const KEY='lucas_life_v1';
+function getS(){try{return JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){return{}}}
+function saveS(s){try{localStorage.setItem(KEY,JSON.stringify(s))}catch(e){}}
+let S=getS();
+if(!S.activities)S.activities=[];if(!S.hoop)S.hoop=[];if(!S.runs)S.runs=[];
+if(!S.tennis)S.tennis=[];if(!S.lifts)S.lifts=[];if(!S.daily_goals)S.daily_goals={};
+if(!S.weekly_goals)S.weekly_goals={};if(!S.ideas)S.ideas=[];if(!S.notes)S.notes=[];
+if(!S.bets)S.bets=[];if(!S.bankroll)S.bankroll=0;if(!S.finances)S.finances=[];
+if(!S.fin_goals)S.fin_goals={target:0,current:0};if(!S.fin_notes)S.fin_notes=[];
+if(!S.watchlist)S.watchlist=['SPY','AAPL','NVDA','TSLA'];if(!S.market_cache)S.market_cache={};
+if(!S.lesson_cache)S.lesson_cache={};if(!S.news_cache)S.news_cache={};
+if(!S.lesson_index)S.lesson_index=0;if(!S.ms_dismissed)S.ms_dismissed={};if(!S.claude_key)S.claude_key='';
+if(!S.school_stats)S.school_stats={gpa:'',wgpa:'',rank:'',school:''};
+if(!S.test_scores)S.test_scores={act_composite:'',act_english:'',act_math:'',act_reading:'',act_science:'',sat_total:'',sat_math:'',sat_ebrw:'',psat:''};
+if(!S.courses)S.courses=[];if(!S.ecs)S.ecs=[];if(!S.awards)S.awards=[];
+if(!S.colleges)S.colleges=[];if(!S.deadlines)S.deadlines=[];if(!S.school_notes)S.school_notes=[];
+if(!S.portfolio)S.portfolio=[];if(!S.polygon_key)S.polygon_key='';
+if(!S.gemini_key)S.gemini_key='AIzaSyCoN2rhPQy4HS9-E84jlV5N8yNgRDfx3_g';
+if(!S.newsapi_key)S.newsapi_key='ea34e71f2468476eab9bb433092efb77';
+saveS(S);
+
+// ─── HEADER ─────────────────────────────────────────────────────────────────
+(function(){const d=new Date();document.getElementById('header-date').textContent=d.toLocaleDateString('en-US',{weekday:'short',month:'long',day:'numeric',year:'numeric'});})();
+
+// ─── TABS ───────────────────────────────────────────────────────────────────
+function switchTab(tab,btn){
+  document.querySelectorAll('.tab-content').forEach(el=>el.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(el=>el.classList.remove('active'));
+  document.getElementById('tab-'+tab).classList.add('active');
+  if(btn)btn.classList.add('active');
+  if(tab==='calendar')renderCalendar();
+  if(tab==='markets'&&!window._mktsLoaded){window._mktsLoaded=true;fetchMarkets(false);fetchLesson(false);fetchNews(false);renderWatchlist();refreshPortfolio();}
+  if(tab==='finances'&&!window._finLoaded){window._finLoaded=true;loadFinGoals();renderFinances();renderFinNotes();}
+  if(tab==='betting')renderBets();
+  if(tab==='school'&&!window._schoolLoaded){window._schoolLoaded=true;loadSchoolTab();}
+}
+
+// ─── SCHOOL ─────────────────────────────────────────────────────────────────
+function loadSchoolTab(){
+  S=getS();
+  const st=S.school_stats||{};
+  const ts=S.test_scores||{};
+  const setVal=(id,val)=>{const el=document.getElementById(id);if(el&&val)el.value=val;};
+  setVal('school-gpa',st.gpa);setVal('school-wgpa',st.wgpa);setVal('school-rank',st.rank);setVal('school-name',st.school);
+  setVal('act-composite',ts.act_composite);setVal('act-english',ts.act_english);setVal('act-math',ts.act_math);
+  setVal('act-reading',ts.act_reading);setVal('act-science',ts.act_science);
+  setVal('sat-total',ts.sat_total);setVal('sat-math',ts.sat_math);setVal('sat-ebrw',ts.sat_ebrw);setVal('psat-score',ts.psat);
+  updateSchoolDisplays();
+  renderCourses('all');renderECs();renderAwards();renderColleges();renderDeadlines();renderSchoolNotes();
+}
+
+function saveSchoolStats(){
+  S=getS();
+  S.school_stats={
+    gpa:document.getElementById('school-gpa').value,
+    wgpa:document.getElementById('school-wgpa').value,
+    rank:document.getElementById('school-rank').value,
+    school:document.getElementById('school-name').value
+  };
+  saveS(S);updateSchoolDisplays();
+}
+
+function saveTestScores(){
+  S=getS();
+  S.test_scores={
+    act_composite:document.getElementById('act-composite').value,
+    act_english:document.getElementById('act-english').value,
+    act_math:document.getElementById('act-math').value,
+    act_reading:document.getElementById('act-reading').value,
+    act_science:document.getElementById('act-science').value,
+    sat_total:document.getElementById('sat-total').value,
+    sat_math:document.getElementById('sat-math').value,
+    sat_ebrw:document.getElementById('sat-ebrw').value,
+    psat:document.getElementById('psat-score').value
+  };
+  saveS(S);updateSchoolDisplays();
+}
+
+function updateSchoolDisplays(){
+  S=getS();const st=S.school_stats||{};const ts=S.test_scores||{};
+  const setDisp=(id,val,suffix)=>{const el=document.getElementById(id);if(el)el.textContent=val?(val+(suffix||'')):'—';};
+  setDisp('school-gpa-display',st.gpa);setDisp('school-wgpa-display',st.wgpa);
+  document.getElementById('school-rank-display').textContent=st.rank||'—';
+  setDisp('act-composite-display',ts.act_composite);setDisp('sat-total-display',ts.sat_total);
+}
+
+// Courses
+let _courseFilter='all';
+function addCourse(){
+  const name=document.getElementById('course-name').value.trim();
+  if(!name)return;
+  S=getS();
+  S.courses.push({id:Date.now(),name,type:document.getElementById('course-type').value,grade:document.getElementById('course-grade').value.trim(),year:document.getElementById('course-year').value,sem:document.getElementById('course-sem').value});
+  saveS(S);document.getElementById('course-name').value='';document.getElementById('course-grade').value='';
+  renderCourses(_courseFilter);
+}
+function deleteCourse(id){S=getS();S.courses=S.courses.filter(c=>c.id!==id);saveS(S);renderCourses(_courseFilter);}
+function filterCourses(year,el){
+  _courseFilter=year;
+  document.querySelectorAll('#tab-school .chip').forEach(b=>b.classList.remove('active'));
+  if(el)el.classList.add('active');
+  renderCourses(year);
+}
+function renderCourses(filter){
+  S=getS();const c=document.getElementById('course-list');
+  const items=(S.courses||[]).filter(co=>filter==='all'||co.year===filter);
+  if(!items.length){c.innerHTML='<p style="font-size:.77rem;color:var(--muted);font-style:italic;padding:.4rem 0">No courses added yet</p>';return;}
+  // Group by year
+  const years=['Junior','Senior','Sophomore','Freshman'];
+  const grouped={};items.forEach(co=>{if(!grouped[co.year])grouped[co.year]=[];grouped[co.year].push(co);});
+  let html='';
+  years.forEach(yr=>{
+    if(!grouped[yr])return;
+    html+='<div class="hist-label" style="margin-top:.5rem">'+yr+'</div>';
+    html+=grouped[yr].map(co=>{
+      const typeColor=co.type==='AP'?'var(--gold)':co.type==='IB'?'#6b9fc9':co.type==='Honors'?'#c9a84c':'var(--muted)';
+      const gradeColor=co.grade&&(co.grade.startsWith('A')||parseFloat(co.grade)>=90)?'#8fbe74':co.grade&&(co.grade.startsWith('B')||parseFloat(co.grade)>=80)?'var(--gold2)':'var(--text2)';
+      return '<div class="log-item" style="align-items:center">'+
+        '<span style="font-family:\'Tenor Sans\',sans-serif;font-size:.58rem;text-transform:uppercase;letter-spacing:.08em;color:'+typeColor+';border:1px solid currentColor;padding:1px 7px;margin-right:.4rem;white-space:nowrap">'+co.type+'</span>'+
+        '<div style="flex:1;font-size:.78rem;color:var(--text2)">'+co.name+'<span style="font-size:.65rem;color:var(--muted);margin-left:.4rem">'+co.sem+'</span></div>'+
+        (co.grade?'<span style="font-family:\'Cormorant Garamond\',serif;font-size:1rem;font-weight:600;color:'+gradeColor+';margin-right:.65rem;white-space:nowrap">'+co.grade+'</span>':'')+
+        '<button class="log-del" onclick="deleteCourse('+co.id+')">×</button>'+
+        '</div>';
+    }).join('');
+  });
+  c.innerHTML=html;
+}
+
+// Extracurriculars
+function addEC(){
+  const name=document.getElementById('ec-name').value.trim();if(!name)return;
+  S=getS();S.ecs.push({id:Date.now(),name,cat:document.getElementById('ec-cat').value,role:document.getElementById('ec-role').value.trim()});saveS(S);
+  document.getElementById('ec-name').value='';document.getElementById('ec-role').value='';renderECs();
+}
+function deleteEC(id){S=getS();S.ecs=S.ecs.filter(e=>e.id!==id);saveS(S);renderECs();}
+function renderECs(){
+  S=getS();const c=document.getElementById('ec-list');const items=S.ecs||[];
+  if(!items.length){c.innerHTML='<p style="font-size:.77rem;color:var(--muted);font-style:italic;padding:.4rem 0">No activities added yet</p>';return;}
+  const catColors={Sports:'#c9a84c',Club:'#6b9fc9',Leadership:'#c2693a',Arts:'#f472b6',Volunteer:'#8fbe74',Work:'#c9a227',Other:'var(--muted)'};
+  c.innerHTML=items.map(e=>'<div class="log-item"><div style="flex:1"><span style="font-family:\'Tenor Sans\',sans-serif;font-size:.58rem;text-transform:uppercase;letter-spacing:.08em;color:'+(catColors[e.cat]||'var(--muted)')+';margin-right:.4rem">'+e.cat+'</span><b style="font-size:.79rem;color:var(--text2)">'+e.name+'</b>'+(e.role?'<span style="font-size:.71rem;color:var(--muted);margin-left:.3rem">· '+e.role+'</span>':'')+'</div><button class="log-del" onclick="deleteEC('+e.id+')">×</button></div>').join('');
+}
+
+// Awards
+function addAward(){
+  const name=document.getElementById('award-name').value.trim();if(!name)return;
+  S=getS();S.awards.push({id:Date.now(),name,level:document.getElementById('award-level').value,year:document.getElementById('award-year').value.trim()});saveS(S);
+  document.getElementById('award-name').value='';document.getElementById('award-year').value='';renderAwards();
+}
+function deleteAward(id){S=getS();S.awards=S.awards.filter(a=>a.id!==id);saveS(S);renderAwards();}
+function renderAwards(){
+  S=getS();const c=document.getElementById('award-list');const items=S.awards||[];
+  if(!items.length){c.innerHTML='<p style="font-size:.77rem;color:var(--muted);font-style:italic;padding:.4rem 0">No awards added yet</p>';return;}
+  const lvlColors={National:'var(--gold2)',State:'#c2693a',Regional:'#6b9fc9',School:'var(--muted)'};
+  c.innerHTML=items.map(a=>'<div class="log-item"><div style="flex:1"><span style="font-family:\'Cormorant Garamond\',serif;font-size:.75rem;color:'+(lvlColors[a.level]||'var(--muted)')+';margin-right:.4rem;font-style:italic">'+a.level+'</span><span style="font-size:.79rem;color:var(--text2)">'+a.name+'</span>'+(a.year?'<span style="font-size:.65rem;color:var(--muted);margin-left:.4rem">'+a.year+'</span>':'')+'</div><button class="log-del" onclick="deleteAward('+a.id+')">×</button></div>').join('');
+}
+
+// College list
+function addCollege(){
+  const name=document.getElementById('college-name').value.trim();if(!name)return;
+  S=getS();S.colleges.push({id:Date.now(),name,tier:document.getElementById('college-tier').value,status:document.getElementById('college-status').value,notes:document.getElementById('college-notes').value.trim()});saveS(S);
+  document.getElementById('college-name').value='';document.getElementById('college-notes').value='';renderColleges();
+}
+function deleteCollege(id){S=getS();S.colleges=S.colleges.filter(c=>c.id!==id);saveS(S);renderColleges();}
+function updateCollegeStatus(id,status){S=getS();const c=S.colleges.find(c=>c.id===id);if(c){c.status=status;saveS(S);}renderColleges();}
+function renderColleges(){
+  S=getS();const c=document.getElementById('college-list');const items=S.colleges||[];
+  if(!items.length){c.innerHTML='<p style="font-size:.77rem;color:var(--muted);font-style:italic;padding:.4rem 0">No colleges added yet</p>';return;}
+  const tierColors={Reach:'var(--rose)',Target:'var(--gold)',Safety:'#8fbe74',Dream:'#c084fc'};
+  const statusColors={Researching:'var(--muted)',Visiting:'#6b9fc9',Applied:'var(--gold)',Accepted:'#8fbe74',Rejected:'var(--rose)',Waitlisted:'#c2693a',Committed:'#8fbe74'};
+  // Group by tier
+  const tiers=['Dream','Reach','Target','Safety'];
+  const grouped={};items.forEach(co=>{if(!grouped[co.tier])grouped[co.tier]=[];grouped[co.tier].push(co);});
+  let html='<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:.5rem">';
+  tiers.forEach(tier=>{
+    if(!grouped[tier])return;
+    grouped[tier].forEach(co=>{
+      html+='<div class="log-item" style="align-items:flex-start;border-left:2px solid '+(tierColors[tier]||'var(--dim)')+'">'+
+        '<div style="flex:1">'+
+        '<div style="display:flex;align-items:center;gap:.4rem;margin-bottom:.15rem">'+
+        '<span style="font-family:\'Tenor Sans\',sans-serif;font-size:.58rem;text-transform:uppercase;letter-spacing:.08em;color:'+(tierColors[tier]||'var(--muted)')+'">'+tier+'</span>'+
+        '<span style="font-size:.8rem;font-weight:500;color:var(--text)">'+co.name+'</span>'+
+        '</div>'+
+        (co.notes?'<div style="font-size:.7rem;color:var(--muted);font-style:italic;margin-bottom:.2rem">'+co.notes+'</div>':'')+
+        '<select onchange="updateCollegeStatus('+co.id+',this.value)" style="font-family:\'Tenor Sans\',sans-serif;font-size:.6rem;letter-spacing:.06em;padding:2px 7px;border:1px solid var(--border);background:rgba(12,11,9,0.8);color:'+(statusColors[co.status]||'var(--muted)')+';cursor:pointer;text-transform:uppercase">'+
+        ['Researching','Visiting','Applied','Accepted','Rejected','Waitlisted','Committed'].map(s=>'<option value="'+s+'"'+(co.status===s?' selected':'')+'>'+s+'</option>').join('')+
+        '</select>'+
+        '</div>'+
+        '<button class="log-del" onclick="deleteCollege('+co.id+')">×</button>'+
+        '</div>';
+    });
+  });
+  html+='</div>';
+  c.innerHTML=html;
+}
+
+// Deadlines
+function addDeadline(){
+  const name=document.getElementById('deadline-name').value.trim();if(!name)return;
+  const date=document.getElementById('deadline-date').value;
+  S=getS();S.deadlines.push({id:Date.now(),name,date});S.deadlines.sort((a,b)=>a.date.localeCompare(b.date));saveS(S);
+  document.getElementById('deadline-name').value='';document.getElementById('deadline-date').value='';renderDeadlines();
+}
+function deleteDeadline(id){S=getS();S.deadlines=S.deadlines.filter(d=>d.id!==id);saveS(S);renderDeadlines();}
+function renderDeadlines(){
+  S=getS();const c=document.getElementById('deadline-list');const items=S.deadlines||[];
+  if(!items.length){c.innerHTML='<p style="font-size:.77rem;color:var(--muted);font-style:italic;padding:.4rem 0">No deadlines added yet</p>';return;}
+  const today=new Date();today.setHours(0,0,0,0);
+  c.innerHTML=items.map(d=>{
+    const dDate=d.date?new Date(d.date+'T12:00:00'):null;
+    const diff=dDate?Math.ceil((dDate-today)/(1000*60*60*24)):null;
+    const urgency=diff===null?'var(--muted)':diff<0?'var(--dim)':diff<=7?'var(--rose)':diff<=30?'var(--gold)':'#8fbe74';
+    const label=diff===null?'':diff<0?'Past':diff===0?'Today':diff===1?'Tomorrow':diff+' days';
+    return '<div class="log-item" style="border-left:2px solid '+urgency+'">'+
+      '<span class="log-date">'+d.date+'</span>'+
+      '<div class="log-detail" style="flex:1">'+d.name+'</div>'+
+      (label?'<span style="font-family:\'Tenor Sans\',sans-serif;font-size:.62rem;text-transform:uppercase;letter-spacing:.07em;color:'+urgency+';white-space:nowrap;margin-right:.5rem">'+label+'</span>':'')+
+      '<button class="log-del" onclick="deleteDeadline('+d.id+')">×</button>'+
+      '</div>';
+  }).join('');
+}
+
+// School notes
+function addSchoolNote(){
+  const text=document.getElementById('school-note-input').value.trim();if(!text)return;
+  S=getS();if(!S.school_notes)S.school_notes=[];S.school_notes.unshift({id:Date.now(),text,ts:new Date().toLocaleString()});saveS(S);
+  document.getElementById('school-note-input').value='';renderSchoolNotes();
+}
+function deleteSchoolNote(id){S=getS();S.school_notes=S.school_notes.filter(n=>n.id!==id);saveS(S);renderSchoolNotes();}
+function renderSchoolNotes(){
+  S=getS();const c=document.getElementById('school-notes-list');const items=S.school_notes||[];
+  if(!items.length){c.innerHTML='<p style="font-size:.77rem;color:var(--muted);font-style:italic;padding:.4rem 0">No notes yet</p>';return;}
+  c.innerHTML=items.map(n=>'<div class="log-item"><div class="log-detail">'+n.text+'<br><span style="font-family:\'Montserrat\',sans-serif;font-size:.59rem;color:var(--dim)">'+n.ts+'</span></div><button class="log-del" onclick="deleteSchoolNote('+n.id+')">×</button></div>').join('');
+}
+
+// ─── EXPORT / IMPORT ────────────────────────────────────────────────────────
+function exportData(){
+  const data=getS();
+  const json=JSON.stringify(data,null,2);
+  const blob=new Blob([json],{type:'application/json'});
+  const url=URL.createObjectURL(blob);
+  const a=document.createElement('a');
+  a.href=url;
+  const date=new Date().toISOString().slice(0,10);
+  a.download='lucas_life_backup_'+date+'.json';
+  a.click();
+  URL.revokeObjectURL(url);
+}
+
+function importData(event){
+  const file=event.target.files[0];
+  if(!file)return;
+  const reader=new FileReader();
+  reader.onload=function(e){
+    try{
+      const data=JSON.parse(e.target.result);
+      localStorage.setItem('lucas_life_v1',JSON.stringify(data));
+      alert('Data imported successfully! Refreshing the page...');
+      location.reload();
+    }catch(err){
+      alert('Error importing data — make sure you selected a valid Lucas Life backup file.');
+    }
+  };
+  reader.readAsText(file);
+}
+
+
+function saveApiKey(){const k=document.getElementById('api-key-input')?.value?.trim();if(!k)return;}
+function saveGeminiKey(){const k=document.getElementById('gemini-key-input').value.trim();S=getS();S.gemini_key=k;saveS(S);document.getElementById('gemini-key-status').textContent=k?'Saved (****'+k.slice(-4)+')':'Cleared';}
+function saveNewsApiKey(){const k=document.getElementById('newsapi-key-input').value.trim();S=getS();S.newsapi_key=k;saveS(S);document.getElementById('newsapi-key-status').textContent=k?'Saved (****'+k.slice(-4)+')':'Cleared';}
+function loadApiKey(){
+  const S=getS();
+  const geminiKey=(S.gemini_key||'').trim();
+  const newsKey=(S.newsapi_key||'').trim();
+  const polygonKey=(S.polygon_key||'').trim();
+  // Auto-detect misplaced Polygon key
+  const oldClaudeKey=(S.claude_key||'').trim();
+  if(oldClaudeKey && !oldClaudeKey.startsWith('sk-ant-') && !polygonKey){
+    S.polygon_key=oldClaudeKey;S.claude_key='';
+    try{localStorage.setItem('lucas_life_v1',JSON.stringify(S));}catch(e){}
+    document.getElementById('polygon-key-input').value=oldClaudeKey;
+    document.getElementById('polygon-key-status').textContent='Auto-moved (****'+oldClaudeKey.slice(-4)+')';
+  } else if(polygonKey){
+    document.getElementById('polygon-key-input').value=polygonKey;
+    document.getElementById('polygon-key-status').textContent='****'+polygonKey.slice(-4);
+  }
+  if(geminiKey){document.getElementById('gemini-key-input').value=geminiKey;document.getElementById('gemini-key-status').textContent='****'+geminiKey.slice(-4);}
+  if(newsKey){document.getElementById('newsapi-key-input').value=newsKey;document.getElementById('newsapi-key-status').textContent='****'+newsKey.slice(-4);}
+}
+
+function savePolygonKey(){
+  const k=document.getElementById('polygon-key-input').value.trim();
+  S=getS();S.polygon_key=k;saveS(S);
+  document.getElementById('polygon-key-status').textContent=k?'Saved (****'+k.slice(-4)+')':'Cleared';
+}
+function loadPolygonKey(){
+  const k=(getS().polygon_key||'').trim();
+  if(k){document.getElementById('polygon-key-input').value=k;document.getElementById('polygon-key-status').textContent='****'+k.slice(-4);}
+}
+
+// ─── PORTFOLIO ───────────────────────────────────────────────────────────────
+async function fetchPolygonPrice(ticker){
+  const key=(getS().polygon_key||'').trim();
+  if(!key)return null;
+  try{
+    // Get previous close for current price + day change
+    const url=`https://api.polygon.io/v2/aggs/ticker/${ticker.toUpperCase()}/prev?adjusted=true&apiKey=${key}`;
+    const r=await fetch(url);
+    const d=await r.json();
+    if(d.status==='OK'&&d.results&&d.results.length>0){
+      const result=d.results[0];
+      return{
+        price:result.c,          // close price
+        open:result.o,
+        high:result.h,
+        low:result.l,
+        dayChange:result.c-result.o,
+        dayChangePct:((result.c-result.o)/result.o*100),
+        volume:result.v
+      };
+    }
+    return null;
+  }catch(e){console.error('Polygon error:',ticker,e);return null;}
+}
+
+function addHolding(){
+  const ticker=document.getElementById('port-ticker').value.trim().toUpperCase();
+  const shares=parseFloat(document.getElementById('port-shares').value)||0;
+  const cost=parseFloat(document.getElementById('port-cost').value)||0;
+  const notes=document.getElementById('port-notes').value.trim();
+  if(!ticker||!shares||!cost){alert('Ticker, shares, and cost basis are required');return;}
+  S=getS();
+  // Check if ticker already exists — update instead
+  const existing=S.portfolio.find(h=>h.ticker===ticker);
+  if(existing){
+    if(confirm(ticker+' already in portfolio. Update position?')){
+      existing.shares=shares;existing.cost=cost;existing.notes=notes;
+    } else return;
+  } else {
+    S.portfolio.push({id:Date.now(),ticker,shares,cost,notes,livePrice:null,dayChange:null,dayChangePct:null});
+  }
+  saveS(S);
+  document.getElementById('port-ticker').value='';document.getElementById('port-shares').value='';
+  document.getElementById('port-cost').value='';document.getElementById('port-notes').value='';
+  refreshPortfolio();
+}
+
+function deleteHolding(id){
+  S=getS();S.portfolio=S.portfolio.filter(h=>h.id!==id);saveS(S);renderPortfolio();
+}
+
+async function refreshPortfolio(){
+  S=getS();
+  const holdings=S.portfolio||[];
+  if(!holdings.length){renderPortfolio();return;}
+  const key=(getS().polygon_key||'').trim();
+  if(!key){
+    document.getElementById('portfolio-ts').textContent='Add Polygon.io key in ⚙ Settings to get live prices';
+    renderPortfolio();return;
+  }
+  document.getElementById('portfolio-ts').textContent='Fetching live prices...';
+  // Fetch all prices in parallel
+  const prices=await Promise.all(holdings.map(h=>fetchPolygonPrice(h.ticker)));
+  S=getS();
+  S.portfolio.forEach((h,i)=>{
+    if(prices[i]){
+      h.livePrice=prices[i].price;
+      h.dayChange=prices[i].dayChange;
+      h.dayChangePct=prices[i].dayChangePct;
+    }
+  });
+  saveS(S);
+  document.getElementById('portfolio-ts').textContent='Updated '+new Date().toLocaleTimeString();
+  renderPortfolio();
+}
+
+function renderPortfolio(){
+  S=getS();
+  const holdings=S.portfolio||[];
+  const tbody=document.getElementById('portfolio-table-body');
+  if(!holdings.length){
+    tbody.innerHTML='<tr><td colspan="10" style="color:var(--muted);font-style:italic;font-size:.77rem;padding:.75rem .5rem">No holdings yet — add your first position above</td></tr>';
+    document.getElementById('port-total-value').textContent='$—';
+    document.getElementById('port-total-gain').textContent='$—';
+    document.getElementById('port-total-gain').style.color='var(--text)';
+    document.getElementById('port-total-pct').textContent='—%';
+    document.getElementById('port-total-pct').style.color='var(--text)';
+    return;
+  }
+
+  let totalValue=0,totalCostBasis=0;
+  const rows=holdings.map(h=>{
+    const costBasis=h.shares*h.cost;
+    const marketValue=h.livePrice?h.shares*h.livePrice:null;
+    const gainLoss=marketValue?marketValue-costBasis:null;
+    const gainPct=gainLoss!==null&&costBasis>0?(gainLoss/costBasis*100):null;
+    const dayChg=h.livePrice&&h.dayChange?(h.shares*h.dayChange):null;
+
+    if(marketValue)totalValue+=marketValue;
+    totalCostBasis+=costBasis;
+
+    const gainColor=gainLoss===null?'var(--muted)':gainLoss>=0?'#8fbe74':'var(--rose)';
+    const dayColor=dayChg===null?'var(--muted)':dayChg>=0?'#8fbe74':'var(--rose)';
+    const fmt=(n,dec=2)=>n!==null?'$'+Math.abs(n).toLocaleString(undefined,{minimumFractionDigits:dec,maximumFractionDigits:dec}):' —';
+    const fmtPct=(n)=>n!==null?Math.abs(n).toFixed(2)+'%':'—';
+    const sign=(n)=>n!==null?(n>=0?'+':'-'):'';
+
+    return `<tr>
+      <td style="font-family:'Cormorant Garamond',serif;font-size:.95rem;font-weight:600;color:var(--gold)">${h.ticker}</td>
+      <td style="color:var(--text2)">${h.shares}</td>
+      <td style="color:var(--text2)">$${h.cost.toFixed(2)}</td>
+      <td style="font-weight:500;color:var(--text)">${h.livePrice?'$'+h.livePrice.toFixed(2):'<span style="color:var(--muted);font-style:italic">—</span>'}</td>
+      <td style="font-weight:500;color:var(--text)">${marketValue?'$'+marketValue.toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2}):'—'}</td>
+      <td style="color:${gainColor};font-weight:500">${gainLoss!==null?sign(gainLoss)+fmt(gainLoss):'—'}</td>
+      <td style="color:${gainColor};font-weight:500">${gainPct!==null?sign(gainPct)+fmtPct(gainPct):'—'}</td>
+      <td style="color:${dayColor}">${dayChg!==null?sign(dayChg)+fmt(dayChg)+' ('+sign(h.dayChangePct)+fmtPct(h.dayChangePct)+')'  :'—'}</td>
+      <td style="color:var(--muted);font-size:.7rem;font-style:italic">${h.notes||''}</td>
+      <td><button onclick="deleteHolding(${h.id})" style="background:none;border:none;color:var(--dim);cursor:pointer;font-size:.8rem">×</button></td>
+    </tr>`;
+  });
+  tbody.innerHTML=rows.join('');
+
+  // Totals
+  const totalGain=totalValue-totalCostBasis;
+  const totalPct=totalCostBasis>0?(totalGain/totalCostBasis*100):0;
+  const gainColor=totalGain>=0?'#8fbe74':'var(--rose)';
+  document.getElementById('port-total-value').textContent=totalValue>0?'$'+totalValue.toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2}):'$—';
+  const gainEl=document.getElementById('port-total-gain');
+  gainEl.textContent=totalValue>0?(totalGain>=0?'+':'-')+'$'+Math.abs(totalGain).toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2}):'$—';
+  gainEl.style.color=totalValue>0?gainColor:'var(--text)';
+  const pctEl=document.getElementById('port-total-pct');
+  pctEl.textContent=totalValue>0?(totalPct>=0?'+':'')+totalPct.toFixed(2)+'%':'—%';
+  pctEl.style.color=totalValue>0?gainColor:'var(--text)';
+}
+
+// ─── GEMINI AI ───────────────────────────────────────────────────────────────
+async function callClaude(system, user){
+  const key=(getS().gemini_key||'').trim();
+  if(!key){return null;}
+  try{
+    const prompt=system?system+'\n\n'+user:user;
+    const res=await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=${key}`,{
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({contents:[{parts:[{text:prompt}]}]})
+    });
+    const d=await res.json();
+    if(d.error){console.error('Gemini error:',d.error.message);return null;}
+    return d.candidates?.[0]?.content?.parts?.[0]?.text||null;
+  }catch(e){console.error('Gemini fetch failed:',e);return null;}
+}
+
+// ─── ACTIVITIES ─────────────────────────────────────────────────────────────
+let _actType='';
+function selectAct(type,el){_actType=type;document.getElementById('act-type').value=type;document.querySelectorAll('#act-chips .chip').forEach(b=>b.classList.remove('active'));el.classList.add('active');}
+function addActivity(){const type=document.getElementById('act-type').value;if(!type){alert('Select an activity type');return;}const duration=parseInt(document.getElementById('act-duration').value)||0;const date=document.getElementById('act-date').value||new Date().toISOString().slice(0,10);const notes=document.getElementById('act-notes').value.trim();S=getS();S.activities.unshift({id:Date.now(),type,duration,date,notes});saveS(S);document.getElementById('act-duration').value='';document.getElementById('act-notes').value='';renderActivities();}
+function deleteActivity(id){S=getS();S.activities=S.activities.filter(a=>a.id!==id);saveS(S);renderActivities();}
+function renderActivities(){S=getS();const filter=document.getElementById('act-filter').value;const items=(S.activities||[]).filter(a=>filter==='all'||a.type===filter);const c=document.getElementById('activity-log');if(!items.length){c.innerHTML='<p style="font-size:.77rem;color:var(--muted);font-style:italic;padding:.5rem 0">No activities logged yet</p>';return;}c.innerHTML=items.map(a=>'<div class="log-item"><span class="log-date">'+a.date+'</span><div class="log-detail"><b>'+a.type+'</b>'+(a.duration?' · '+a.duration+' min':'')+(a.notes?' · '+a.notes:'')+'</div><button class="log-del" onclick="deleteActivity('+a.id+')">×</button></div>').join('');}
+
+// ─── FITNESS ────────────────────────────────────────────────────────────────
+function addHoop(){const date=document.getElementById('hoop-date').value||new Date().toISOString().slice(0,10);const duration=parseInt(document.getElementById('hoop-duration').value)||0;const type=document.getElementById('hoop-type').value;const notes=document.getElementById('hoop-notes').value.trim();S=getS();S.hoop.unshift({id:Date.now(),date,duration,type,notes});saveS(S);document.getElementById('hoop-duration').value='';document.getElementById('hoop-notes').value='';renderHoopLog();}
+function deleteHoop(id){S=getS();S.hoop=S.hoop.filter(h=>h.id!==id);saveS(S);renderHoopLog();}
+function renderHoopLog(){S=getS();const c=document.getElementById('hoop-log');const items=S.hoop||[];if(!items.length){c.innerHTML='<p style="font-size:.77rem;color:var(--muted);font-style:italic">No sessions yet</p>';return;}c.innerHTML=items.slice(0,20).map(h=>'<div class="log-item"><span class="log-date">'+h.date+'</span><div class="log-detail"><b>'+h.type+'</b>'+(h.duration?' · '+h.duration+' min':'')+(h.notes?' · '+h.notes:'')+'</div><button class="log-del" onclick="deleteHoop('+h.id+')">×</button></div>').join('');}
+
+function addRun(){const date=document.getElementById('run-date').value||new Date().toISOString().slice(0,10);const distance=parseFloat(document.getElementById('run-dist').value)||0;const duration=parseInt(document.getElementById('run-dur').value)||0;const notes=document.getElementById('run-notes').value.trim();const pace=(distance>0&&duration>0)?(duration/distance).toFixed(2):null;S=getS();S.runs.unshift({id:Date.now(),date,distance,duration,pace,notes});saveS(S);document.getElementById('run-dist').value='';document.getElementById('run-dur').value='';document.getElementById('run-notes').value='';renderRunLog();}
+function deleteRun(id){S=getS();S.runs=S.runs.filter(r=>r.id!==id);saveS(S);renderRunLog();}
+function renderRunLog(){S=getS();const c=document.getElementById('run-log');const items=S.runs||[];if(!items.length){c.innerHTML='<p style="font-size:.77rem;color:var(--muted);font-style:italic">No runs yet</p>';return;}c.innerHTML=items.slice(0,20).map(r=>'<div class="log-item"><span class="log-date">'+r.date+'</span><div class="log-detail"><b>'+r.distance+' mi</b> · '+r.duration+' min'+(r.pace?' · <span style="color:var(--gold)">'+r.pace+' min/mi</span>':'')+(r.notes?' · '+r.notes:'')+'</div><button class="log-del" onclick="deleteRun('+r.id+')">×</button></div>').join('');}
+
+function addTennis(){const date=document.getElementById('tennis-date').value||new Date().toISOString().slice(0,10);const sport=document.getElementById('tennis-sport').value;const format=document.getElementById('tennis-format').value;const opponent=document.getElementById('tennis-opponent').value.trim();const score=document.getElementById('tennis-score').value.trim();const notes=document.getElementById('tennis-notes').value.trim();S=getS();S.tennis.unshift({id:Date.now(),date,sport,format,opponent,score,notes});saveS(S);document.getElementById('tennis-opponent').value='';document.getElementById('tennis-score').value='';document.getElementById('tennis-notes').value='';renderTennisLog();}
+function deleteTennis(id){S=getS();S.tennis=S.tennis.filter(t=>t.id!==id);saveS(S);renderTennisLog();}
+function renderTennisLog(){S=getS();const c=document.getElementById('tennis-log');const items=S.tennis||[];if(!items.length){c.innerHTML='<p style="font-size:.77rem;color:var(--muted);font-style:italic">No matches logged yet</p>';return;}c.innerHTML=items.slice(0,20).map(t=>{const won=t.score&&(t.score.toUpperCase().endsWith('W')||t.score.includes('W '));const lost=t.score&&(t.score.toUpperCase().endsWith('L')||t.score.includes('L '));const scoreColor=won?'#8fbe74':lost?'var(--rose)':'var(--gold)';return'<div class="log-item"><span class="log-date">'+t.date+'</span><div class="log-detail"><b>'+t.sport+'</b> · '+t.format+(t.opponent?' vs <span style="color:var(--gold2)">'+t.opponent+'</span>':'')+(t.score?' · <span style="color:'+scoreColor+';font-weight:600">'+t.score+'</span>':'')+(t.notes?' · '+t.notes:'')+'</div><button class="log-del" onclick="deleteTennis('+t.id+')">×</button></div>'}).join('');}
+
+function addLift(){const date=document.getElementById('lift-date').value||new Date().toISOString().slice(0,10);const name=document.getElementById('lift-name').value.trim();const type=document.getElementById('lift-type').value;const exercises=document.getElementById('lift-exercises').value.trim();const duration=parseInt(document.getElementById('lift-duration').value)||0;const notes=document.getElementById('lift-notes').value.trim();if(!name&&!exercises){alert('Add a workout name or exercises');return;}S=getS();S.lifts.unshift({id:Date.now(),date,name,type,exercises,duration,notes});saveS(S);document.getElementById('lift-name').value='';document.getElementById('lift-exercises').value='';document.getElementById('lift-duration').value='';document.getElementById('lift-notes').value='';renderLiftLog();}
+function deleteLift(id){S=getS();S.lifts=S.lifts.filter(l=>l.id!==id);saveS(S);renderLiftLog();}
+function renderLiftLog(){S=getS();const c=document.getElementById('lift-log');const items=S.lifts||[];if(!items.length){c.innerHTML='<p style="font-size:.77rem;color:var(--muted);font-style:italic">No workouts logged yet</p>';return;}c.innerHTML=items.slice(0,20).map(l=>'<div class="log-item"><span class="log-date">'+l.date+'</span><div class="log-detail"><b>'+(l.name||l.type)+'</b> <span style="font-size:.65rem;color:var(--muted)">'+l.type+'</span>'+(l.duration?' · '+l.duration+' min':'')+(l.exercises?'<br><span style="font-size:.71rem;color:var(--muted)">'+l.exercises+'</span>':'')+(l.notes?' · <span style="font-style:italic">'+l.notes+'</span>':'')+'</div><button class="log-del" onclick="deleteLift('+l.id+')">×</button></div>').join('');}
+
+// ─── GOALS ──────────────────────────────────────────────────────────────────
+function todayKey(){return new Date().toISOString().slice(0,10);}
+function weekKey(){const d=new Date();const diff=d.getDate()-d.getDay();return new Date(new Date().setDate(diff)).toISOString().slice(0,10);}
+function addDailyGoal(){const text=document.getElementById('daily-goal-input').value.trim();if(!text)return;const key=todayKey();S=getS();if(!S.daily_goals[key])S.daily_goals[key]=[];S.daily_goals[key].push({id:Date.now(),text,done:false});saveS(S);document.getElementById('daily-goal-input').value='';renderDailyGoals();}
+function toggleDaily(key,id){S=getS();const g=(S.daily_goals[key]||[]).find(g=>g.id===id);if(g){g.done=!g.done;saveS(S);}renderDailyGoals();}
+function deleteDaily(key,id){S=getS();S.daily_goals[key]=(S.daily_goals[key]||[]).filter(g=>g.id!==id);saveS(S);renderDailyGoals();}
+function renderDailyGoals(){S=getS();const today=todayKey();document.getElementById('daily-date-label').textContent=today;const goals=S.daily_goals[today]||[];const c=document.getElementById('daily-goals');if(!goals.length){c.innerHTML='<p style="font-size:.77rem;color:var(--muted);font-style:italic;padding:.3rem 0">No goals for today yet</p>';}else c.innerHTML=goals.map(g=>'<div class="goal-item"><input type="checkbox" '+(g.done?'checked':'')+' onchange="toggleDaily(\''+today+'\','+g.id+')"><span class="goal-text '+(g.done?'done':'')+'">'+g.text+'</span><button class="goal-del" onclick="deleteDaily(\''+today+'\','+g.id+')">×</button></div>').join('');const hist=document.getElementById('daily-history');const keys=Object.keys(S.daily_goals).sort().reverse().filter(k=>k!==today);if(!keys.length){hist.innerHTML='<p style="font-size:.77rem;color:var(--muted);font-style:italic">No history yet</p>';return;}hist.innerHTML=keys.slice(0,14).map(k=>{const items=S.daily_goals[k]||[];const done=items.filter(g=>g.done).length;return'<div class="hist-group"><div class="hist-label">'+k+' ('+done+'/'+items.length+')</div>'+items.map(g=>'<div style="font-size:.73rem;color:'+(g.done?'var(--dim)':'var(--text2)')+';padding:1px 0">'+(g.done?'<s>':'')+g.text+(g.done?'</s>':'')+'</div>').join('')+'</div>';}).join('');}
+function addWeeklyGoal(){const text=document.getElementById('weekly-goal-input').value.trim();if(!text)return;const key=weekKey();S=getS();if(!S.weekly_goals[key])S.weekly_goals[key]=[];S.weekly_goals[key].push({id:Date.now(),text,done:false});saveS(S);document.getElementById('weekly-goal-input').value='';renderWeeklyGoals();}
+function toggleWeekly(key,id){S=getS();const g=(S.weekly_goals[key]||[]).find(g=>g.id===id);if(g){g.done=!g.done;saveS(S);}renderWeeklyGoals();}
+function deleteWeekly(key,id){S=getS();S.weekly_goals[key]=(S.weekly_goals[key]||[]).filter(g=>g.id!==id);saveS(S);renderWeeklyGoals();}
+function renderWeeklyGoals(){S=getS();const wk=weekKey();document.getElementById('weekly-date-label').textContent='Week of '+wk;const goals=S.weekly_goals[wk]||[];const c=document.getElementById('weekly-goals');if(!goals.length){c.innerHTML='<p style="font-size:.77rem;color:var(--muted);font-style:italic;padding:.3rem 0">No weekly goals set</p>';}else c.innerHTML=goals.map(g=>'<div class="goal-item"><input type="checkbox" '+(g.done?'checked':'')+' onchange="toggleWeekly(\''+wk+'\','+g.id+')"><span class="goal-text '+(g.done?'done':'')+'">'+g.text+'</span><button class="goal-del" onclick="deleteWeekly(\''+wk+'\','+g.id+')">×</button></div>').join('');const hist=document.getElementById('weekly-history');const keys=Object.keys(S.weekly_goals).sort().reverse().filter(k=>k!==wk);if(!keys.length){hist.innerHTML='<p style="font-size:.77rem;color:var(--muted);font-style:italic">No history yet</p>';return;}hist.innerHTML=keys.slice(0,8).map(k=>{const items=S.weekly_goals[k]||[];const done=items.filter(g=>g.done).length;return'<div class="hist-group"><div class="hist-label">Week of '+k+' ('+done+'/'+items.length+')</div>'+items.map(g=>'<div style="font-size:.73rem;color:'+(g.done?'var(--dim)':'var(--text2)')+';padding:1px 0">'+(g.done?'<s>':'')+g.text+(g.done?'</s>':'')+'</div>').join('')+'</div>';}).join('');}
+
+// ─── BETTING ────────────────────────────────────────────────────────────────
+function addBet(){const desc=document.getElementById('bet-desc').value.trim();const stake=parseFloat(document.getElementById('bet-stake').value)||0;const payout=parseFloat(document.getElementById('bet-payout').value)||0;const date=document.getElementById('bet-date').value||todayKey();const platform=document.getElementById('bet-platform').value;const status=document.getElementById('bet-status').value;const notes=document.getElementById('bet-notes').value.trim();if(!desc||!stake){alert('Add a description and stake');return;}S=getS();S.bets.unshift({id:Date.now(),desc,stake,payout,date,platform,status,notes});saveS(S);document.getElementById('bet-desc').value='';document.getElementById('bet-stake').value='';document.getElementById('bet-payout').value='';document.getElementById('bet-notes').value='';renderBets();}
+function deleteBet(id){S=getS();S.bets=S.bets.filter(b=>b.id!==id);saveS(S);renderBets();}
+function updateBetStatus(id,status){S=getS();const b=S.bets.find(b=>b.id===id);if(b){b.status=status;saveS(S);}renderBets();}
+function saveBankroll(){const val=parseFloat(document.getElementById('bankroll-input').value)||0;S=getS();S.bankroll=val;saveS(S);renderBets();}
+function renderBets(){S=getS();const bets=S.bets||[];const won=bets.filter(b=>b.status==='won');const lost=bets.filter(b=>b.status==='lost');const pending=bets.filter(b=>b.status==='pending');const totalStaked=bets.reduce((s,b)=>s+b.stake,0);const totalWon=won.reduce((s,b)=>s+b.payout,0);const totalLost=lost.reduce((s,b)=>s+b.stake,0);const roi=totalStaked>0?((totalWon-totalLost)/totalStaked*100):0;
+document.getElementById('bet-stats').innerHTML='<div class="stat-pill"><div class="stat-val">'+bets.length+'</div><div class="stat-lbl">Total</div></div><div class="stat-pill"><div class="stat-val" style="color:#8fbe74">'+won.length+'</div><div class="stat-lbl">Won</div></div><div class="stat-pill"><div class="stat-val" style="color:var(--rose)">'+lost.length+'</div><div class="stat-lbl">Lost</div></div><div class="stat-pill"><div class="stat-val" style="color:var(--gold)">'+pending.length+'</div><div class="stat-lbl">Pending</div></div><div class="stat-pill"><div class="stat-val" style="color:'+(roi>=0?'#8fbe74':'var(--rose)')+'">'+roi.toFixed(1)+'%</div><div class="stat-lbl">ROI</div></div><div class="stat-pill"><div class="stat-val">$'+(S.bankroll||0).toFixed(2)+'</div><div class="stat-lbl">Bankroll</div></div>';
+if(S.bankroll&&!document.getElementById('bankroll-input').value)document.getElementById('bankroll-input').value=S.bankroll;
+const c=document.getElementById('bet-log');if(!bets.length){c.innerHTML='<p style="font-size:.77rem;color:var(--muted);font-style:italic;padding:.5rem 0">No bets logged yet</p>';return;}
+c.innerHTML=bets.map(b=>{const sc=b.status==='won'?'bet-won':b.status==='lost'?'bet-lost':'bet-pending';return'<div class="bet-card"><div style="display:flex;align-items:flex-start;justify-content:space-between;gap:.5rem"><div style="flex:1"><div class="bet-title">'+b.desc+'</div><div class="bet-meta">'+b.date+' · '+b.platform+'</div>'+(b.notes?'<div style="font-size:.71rem;color:var(--muted);margin-top:.15rem;font-style:italic">'+b.notes+'</div>':'')+'</div><div style="text-align:right;flex-shrink:0"><div class="bet-payout '+sc+'">$'+b.payout.toFixed(2)+'</div><div class="bet-meta">stake $'+b.stake.toFixed(2)+'</div><select onchange="updateBetStatus('+b.id+',this.value)" style="font-family:\'Tenor Sans\',sans-serif;font-size:.6rem;letter-spacing:.06em;padding:2px 6px;border:1px solid var(--border);background:rgba(12,11,9,0.8);color:var(--muted);cursor:pointer;margin-top:.2rem;text-transform:uppercase">'+['pending','won','lost'].map(s=>'<option value="'+s+'"'+(b.status===s?' selected':'')+'>'+s+'</option>').join('')+'</select></div></div><button class="log-del" style="position:relative;right:0;top:0;display:block;margin-top:.15rem" onclick="deleteBet('+b.id+')">× remove</button></div>';}).join('');}
+
+// ─── IDEAS & NOTES ──────────────────────────────────────────────────────────
+function addIdea(){const text=document.getElementById('idea-input').value.trim();const cat=document.getElementById('idea-cat').value;if(!text)return;S=getS();S.ideas.unshift({id:Date.now(),text,cat});saveS(S);document.getElementById('idea-input').value='';renderIdeas();}
+function deleteIdea(id){S=getS();S.ideas=S.ideas.filter(i=>i.id!==id);saveS(S);renderIdeas();}
+function renderIdeas(){S=getS();const c=document.getElementById('ideas-list');const items=S.ideas||[];if(!items.length){c.innerHTML='<p style="font-size:.77rem;color:var(--muted);font-style:italic">No ideas yet</p>';return;}c.innerHTML=items.map(i=>'<div class="idea-item"><span style="font-family:\'Tenor Sans\',sans-serif;font-size:.58rem;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);padding:2px 8px;border:1px solid rgba(201,168,76,0.2);margin-right:.35rem;white-space:nowrap">'+i.cat+'</span><span>'+i.text+'</span><button class="idea-del" onclick="deleteIdea('+i.id+')">×</button></div>').join('');}
+function addNote(){const text=document.getElementById('note-input').value.trim();if(!text)return;S=getS();S.notes.unshift({id:Date.now(),text,ts:new Date().toLocaleString()});saveS(S);document.getElementById('note-input').value='';renderNotes();}
+function deleteNote(id){S=getS();S.notes=S.notes.filter(n=>n.id!==id);saveS(S);renderNotes();}
+function renderNotes(){S=getS();const c=document.getElementById('notes-list');const items=S.notes||[];if(!items.length){c.innerHTML='<p style="font-size:.77rem;color:var(--muted);font-style:italic">Nothing jotted down yet</p>';return;}c.innerHTML=items.map(n=>'<div class="log-item"><div class="log-detail">'+n.text+'<br><span style="font-family:\'Montserrat\',sans-serif;font-size:.59rem;color:var(--dim)">'+n.ts+'</span></div><button class="log-del" onclick="deleteNote('+n.id+')">×</button></div>').join('');}
+
+// ─── FINANCES ───────────────────────────────────────────────────────────────
+function renderFinances(){S=getS();const items=S.finances||[];let rev=0,exp=0;items.forEach(f=>{if(f.type==='revenue')rev+=f.amount;else exp+=f.amount;});const net=rev-exp;document.getElementById('fin-summary').innerHTML='<span class="s-item" style="color:#8fbe74">Revenue: $'+rev.toFixed(2)+'</span><span class="s-item" style="color:var(--rose)">Expenses: $'+exp.toFixed(2)+'</span><span class="s-item" style="color:'+(net>=0?'#8fbe74':'var(--rose)')+'">Net: $'+net.toFixed(2)+'</span>';document.getElementById('fin-table-body').innerHTML=items.map(f=>'<tr class="fin-'+(f.type==='revenue'?'rev':'exp')+'"><td>'+f.description+'</td><td>$'+f.amount.toFixed(2)+'</td><td>'+f.type+'</td><td>'+f.category+'</td><td>'+f.date+'</td><td>'+(f.card||'')+'</td><td><button onclick="deleteFinance('+f.id+')" style="background:none;border:none;color:var(--dim);cursor:pointer;font-size:.8rem">×</button></td></tr>').join('');drawMonthlyChart();updateFinSavings();}
+function addFinance(){const desc=document.getElementById('fin-desc').value.trim();const amt=parseFloat(document.getElementById('fin-amt').value);if(!desc||isNaN(amt))return;S=getS();S.finances.push({id:Date.now(),description:desc,amount:amt,type:document.getElementById('fin-type').value,category:document.getElementById('fin-cat').value,date:document.getElementById('fin-date').value||todayKey(),card:document.getElementById('fin-card').value});saveS(S);document.getElementById('fin-desc').value='';document.getElementById('fin-amt').value='';renderFinances();}
+function deleteFinance(id){S=getS();S.finances=S.finances.filter(f=>f.id!==id);saveS(S);renderFinances();}
+function loadFinGoals(){S=getS();document.getElementById('fin-savings-target').value=S.fin_goals?.target||0;document.getElementById('fin-savings-current').value=S.fin_goals?.current||0;updateFinSavings();}
+function saveFinGoals(){S=getS();S.fin_goals={target:parseFloat(document.getElementById('fin-savings-target').value)||0,current:parseFloat(document.getElementById('fin-savings-current').value)||0};saveS(S);updateFinSavings();}
+function updateFinSavings(){S=getS();const t=S.fin_goals?.target||0,cur=S.fin_goals?.current||0;const pct=t>0?Math.min(100,(cur/t*100)):0;document.getElementById('fin-savings-pct').textContent=pct.toFixed(0)+'%';const items=S.finances||[];let rev=0,exp=0;items.forEach(f=>{const d=(f.date||'');if(d.startsWith(new Date().toISOString().slice(0,7))){if(f.type==='revenue')rev+=f.amount;else exp+=f.amount;}});const net=rev-exp;document.getElementById('fin-monthly-net').textContent='$'+net.toFixed(0);document.getElementById('fin-monthly-net').style.color=net>=0?'#8fbe74':'var(--rose)';}
+function addFinNote(){const text=document.getElementById('fin-note-input').value.trim();if(!text)return;S=getS();if(!S.fin_notes)S.fin_notes=[];S.fin_notes.unshift({text,ts:new Date().toLocaleString()});saveS(S);document.getElementById('fin-note-input').value='';renderFinNotes();}
+function renderFinNotes(){S=getS();const items=(S.fin_notes||[]).slice(0,6);document.getElementById('fin-notes').innerHTML=items.map(n=>'<div style="font-size:.71rem;padding:.3rem 0;border-bottom:1px solid var(--border);color:var(--text2)"><span style="font-family:\'Montserrat\',sans-serif;font-size:.59rem;color:var(--dim)">'+n.ts+'</span> '+n.text+'</div>').join('');}
+function drawMonthlyChart(){const canvas=document.getElementById('chart-monthly');if(!canvas)return;const ctx=canvas.getContext('2d');const W=canvas.parentElement.clientWidth-24;canvas.width=W;canvas.height=160;ctx.clearRect(0,0,W,160);S=getS();const months={};(S.finances||[]).forEach(f=>{if(!f.date||!f.date.match(/^\d{4}-\d{2}/))return;const m=f.date.slice(0,7);if(!months[m])months[m]={rev:0,exp:0};if(f.type==='revenue')months[m].rev+=f.amount;else months[m].exp+=f.amount;});const keys=Object.keys(months).sort().slice(-6);if(!keys.length)return;let mx=0;keys.forEach(k=>{const n=months[k].rev-months[k].exp;mx=Math.max(mx,Math.abs(n));});if(mx===0)mx=1;const pad={t:15,b:25,l:48,r:8};const cw=W-pad.l-pad.r,ch=160-pad.t-pad.b;const barW=Math.max(12,cw/keys.length*0.5);const mid=pad.t+ch/2;ctx.strokeStyle='rgba(201,168,76,0.12)';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(pad.l,mid);ctx.lineTo(W-pad.r,mid);ctx.stroke();keys.forEach((k,i)=>{const x=pad.l+(i+0.5)/keys.length*cw-barW/2;const net=months[k].rev-months[k].exp;const h=Math.abs(net)/mx*(ch/2);ctx.fillStyle=net>=0?'rgba(143,190,116,0.6)':'rgba(201,107,74,0.55)';if(net>=0)ctx.fillRect(x,mid-h,barW,h);else ctx.fillRect(x,mid,barW,h);ctx.fillStyle='#3d3526';ctx.font='8px Montserrat';ctx.textAlign='center';ctx.fillText(k.slice(5),x+barW/2,160-5);});ctx.fillStyle='#3d3526';ctx.font='9px Montserrat';ctx.textAlign='right';ctx.fillText('$'+mx.toFixed(0),pad.l-4,pad.t+10);ctx.fillText('$0',pad.l-4,mid+3);ctx.fillText('-$'+mx.toFixed(0),pad.l-4,pad.t+ch-5);}
+
+// ─── CALENDAR ───────────────────────────────────────────────────────────────
+let calYear=new Date().getFullYear(),calMonth=new Date().getMonth();
+const TYPE_COLORS={Tutoring:'#6b9fc9',Lift:'#c9a227',Cardio:'#8fbe74',Hoop:'#c084fc',Study:'#c9a84c',Tennis:'#38bda0',Pickleball:'#f97316',Yoga:'#f472b6'};
+function calNav(dir){calMonth+=dir;if(calMonth<0){calMonth=11;calYear--;}if(calMonth>11){calMonth=0;calYear++;}renderCalendar();}
+function renderCalendar(){const MONTHS=['January','February','March','April','May','June','July','August','September','October','November','December'];document.getElementById('cal-month-label').textContent=MONTHS[calMonth]+' '+calYear;const grid=document.getElementById('cal-grid');const days=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];let html=days.map(d=>'<div class="cal-day-label">'+d+'</div>').join('');const firstDay=new Date(calYear,calMonth,1).getDay();const daysInMonth=new Date(calYear,calMonth+1,0).getDate();const todayStr=new Date().toISOString().slice(0,10);S=getS();const acts=S.activities||[];const mStr=calYear+'-'+(calMonth+1<10?'0':'')+(calMonth+1);const byDay={};acts.forEach(a=>{if(a.date&&a.date.startsWith(mStr)){const d=parseInt(a.date.slice(8,10));if(!byDay[d])byDay[d]=[];byDay[d].push(a);}});for(let i=0;i<firstDay;i++)html+='<div class="cal-day empty"></div>';for(let d=1;d<=daysInMonth;d++){const dateStr=calYear+'-'+(calMonth+1<10?'0':'')+(calMonth+1)+'-'+(d<10?'0':'')+d;const isToday=dateStr===todayStr;const dayActs=byDay[d]||[];html+='<div class="cal-day'+(isToday?' today':'')+'" onclick="openCalDay(\''+dateStr+'\')">';html+='<div class="day-num">'+d+'</div>';if(dayActs.length){html+='<div class="cal-dots">';const seen={};dayActs.forEach(a=>{if(!seen[a.type]){seen[a.type]=true;html+='<div class="cal-dot cal-dot-'+a.type+'"></div>';}});html+='</div>';}html+='</div>';}grid.innerHTML=html;}
+let calDate='';
+function openCalDay(dateStr){calDate=dateStr;const d=new Date(dateStr+'T12:00:00');document.getElementById('cal-modal-title').textContent=d.toLocaleDateString('en-US',{weekday:'long',year:'numeric',month:'long',day:'numeric'});renderCalEntries();document.getElementById('cal-add-type').value='';document.getElementById('cal-add-duration').value='';document.getElementById('cal-add-notes').value='';document.getElementById('cal-modal').classList.add('open');}
+function renderCalEntries(){S=getS();const entries=(S.activities||[]).filter(a=>a.date===calDate);const c=document.getElementById('cal-modal-entries');if(!entries.length){c.innerHTML='<p style="font-size:.77rem;color:var(--muted);font-style:italic;padding:.4rem 0">No activities this day</p>';return;}c.innerHTML=entries.map(a=>'<div class="cal-entry"><span class="cal-type-badge" style="background:'+(TYPE_COLORS[a.type]||'var(--gold)')+'">'+a.type+'</span><span class="cal-entry-detail">'+(a.duration?a.duration+' min':'')+(a.notes?' — '+a.notes:'')+'</span><button class="cal-entry-del" onclick="calDelActivity('+a.id+')">×</button></div>').join('');}
+function calAddActivity(){const type=document.getElementById('cal-add-type').value;if(!type){alert('Select a type');return;}const duration=parseInt(document.getElementById('cal-add-duration').value)||0;const notes=document.getElementById('cal-add-notes').value.trim();S=getS();S.activities.unshift({id:Date.now(),type,duration,date:calDate,notes});saveS(S);document.getElementById('cal-add-type').value='';document.getElementById('cal-add-duration').value='';document.getElementById('cal-add-notes').value='';renderCalEntries();renderCalendar();renderActivities();}
+function calDelActivity(id){S=getS();S.activities=S.activities.filter(a=>a.id!==id);saveS(S);renderCalEntries();renderCalendar();renderActivities();}
+function closeCalModal(){document.getElementById('cal-modal').classList.remove('open');}
+function dismissMs(){document.getElementById('ms-modal').classList.remove('open');}
+
+// ─── MARKETS ────────────────────────────────────────────────────────────────
+const INDEXES=[{sym:'^GSPC',name:'S&P 500'},{sym:'^IXIC',name:'NASDAQ'},{sym:'^DJI',name:'DOW'},{sym:'^VIX',name:'VIX'},{sym:'BZ=F',name:'Brent Oil'},{sym:'CL=F',name:'WTI Oil'},{sym:'^STOXX50E',name:'Euro Stoxx'},{sym:'GC=F',name:'Gold'}];
+let indexResults={};
+async function yahooFetch(sym,interval,range){try{const url='https://query1.finance.yahoo.com/v8/finance/chart/'+encodeURIComponent(sym)+'?interval='+interval+'&range='+range;const r=await fetch(url);const d=await r.json();return d.chart?.result?.[0]||null;}catch(e){return null;}}
+async function fetchMarkets(forceAI){const strip=document.getElementById('mkt-strip');strip.innerHTML=INDEXES.map(idx=>'<div class="idx-card loading" id="idx-'+idx.sym.replace(/[^a-zA-Z0-9]/g,'')+'"><div class="idx-name">'+idx.name+'</div><div class="idx-price">—</div><div class="idx-chg"></div></div>').join('');const results=await Promise.all(INDEXES.map(idx=>yahooFetch(idx.sym,'1d','5d')));indexResults={};results.forEach((d,i)=>{const card=document.getElementById('idx-'+INDEXES[i].sym.replace(/[^a-zA-Z0-9]/g,''));card.classList.remove('loading');if(!d||!d.meta)return;const price=d.meta.regularMarketPrice,prev=d.meta.chartPreviousClose||d.meta.previousClose||price;const chg=price-prev,pct=prev?(chg/prev*100):0;card.querySelector('.idx-price').textContent=price.toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2});const el=card.querySelector('.idx-chg');el.className='idx-chg '+(chg>=0?'c-green':'c-red');el.textContent=(chg>=0?'+':'')+chg.toFixed(2)+' ('+(chg>=0?'+':'')+pct.toFixed(2)+'%) '+(chg>=0?'▲':'▼');indexResults[INDEXES[i].name]={price,change:chg.toFixed(2),pct:pct.toFixed(2)};});document.getElementById('mkt-ts').textContent='Updated '+new Date().toLocaleTimeString();const dk=new Date().toISOString().slice(0,10);S=getS();if(!forceAI&&S.market_cache?.[dk]){showMood(S.market_cache[dk]);return;}if(!Object.keys(indexResults).length)return;const moodDiv=document.getElementById('market-mood');moodDiv.style.display='block';document.getElementById('market-mood-text').innerHTML='<span class="loading">Analyzing market conditions...</span>';const res=await callClaude('Sharp market analyst, 2 sentences max, direct and specific.','Index values: '+JSON.stringify(indexResults)+'. Market mood in 2 sentences?');if(res){S=getS();if(!S.market_cache)S.market_cache={};S.market_cache[dk]=res;saveS(S);showMood(res);}else document.getElementById('market-mood-text').textContent='AI unavailable — check API key in Settings';}
+function showMood(text){document.getElementById('market-mood').style.display='block';document.getElementById('market-mood-text').textContent=text;}
+function renderWatchlist(){S=getS();const list=document.getElementById('watchlist');list.innerHTML='';(S.watchlist||[]).forEach((tk,idx)=>{const div=document.createElement('div');div.className='wl-item';div.id='wl-'+tk;div.innerHTML='<span class="wl-tk">'+tk+'</span><div style="flex:1"><div class="wl-price" id="wlp-'+tk+'">—</div><div class="wl-meta" id="wlm-'+tk+'"></div></div><canvas id="wls-'+tk+'" width="80" height="28" style="flex-shrink:0"></canvas><button class="wl-del" onclick="removeTicker('+idx+')">×</button>';list.appendChild(div);const ask=document.createElement('div');ask.style.cssText='padding:0 .75rem .4rem';ask.innerHTML='<button class="wl-ask-btn" onclick="askAbout(\''+tk+'\',this)">✦ Ask Claude about '+tk+'</button><div id="wl-ai-'+tk+'"></div>';list.appendChild(ask);fetchTickerData(tk);});populateChartDrop();}
+async function fetchTickerData(tk){const d=await yahooFetch(tk,'1d','1mo');if(!d)return;const price=d.meta.regularMarketPrice,prev=d.meta.chartPreviousClose||d.meta.previousClose||price;const chg=price-prev,pct=prev?(chg/prev*100):0;const closes=(d.indicators.quote[0].close||[]).filter(v=>v!=null);const hi52=d.meta.fiftyTwoWeekHigh,lo52=d.meta.fiftyTwoWeekLow;const pe=document.getElementById('wlp-'+tk);if(pe)pe.innerHTML='$'+price.toFixed(2)+' <span class="'+(chg>=0?'c-green':'c-red')+'" style="font-size:.67rem">'+(chg>=0?'+':'')+pct.toFixed(2)+'%</span>';const me=document.getElementById('wlm-'+tk);if(me)me.textContent='52w: '+(lo52?lo52.toFixed(0):'?')+' – '+(hi52?hi52.toFixed(0):'?');const canvas=document.getElementById('wls-'+tk);if(canvas&&closes.length>1){const ctx=canvas.getContext('2d');ctx.clearRect(0,0,80,28);const mn=Math.min(...closes),mx=Math.max(...closes),rng=mx-mn||1;const net=closes[closes.length-1]-closes[0];ctx.strokeStyle=net>=0?'#8fbe74':'#c96b4a';ctx.lineWidth=1.5;ctx.beginPath();closes.forEach((v,i)=>{const x=i/(closes.length-1)*80,y=28-(v-mn)/rng*26+1;i===0?ctx.moveTo(x,y):ctx.lineTo(x,y);});ctx.stroke();}}
+async function askAbout(ticker,btn){const dk=ticker+'_'+new Date().toISOString().slice(0,10);S=getS();if(S.market_cache?.[dk]){document.getElementById('wl-ai-'+ticker).innerHTML='<div class="ai-card"><span class="ai-badge">✦ AI</span><p>'+S.market_cache[dk]+'</p></div>';return;}btn.disabled=true;btn.textContent='Analysing...';const res=await callClaude('Concise stock analyst, 3 sentences max. Direct, specific.','Quick take on '+ticker+': what\'s driving it, risk level, worth watching?');btn.disabled=false;btn.textContent='✦ Ask Claude about '+ticker;const t=document.getElementById('wl-ai-'+ticker);if(res){S=getS();if(!S.market_cache)S.market_cache={};S.market_cache[dk]=res;saveS(S);t.innerHTML='<div class="ai-card"><span class="ai-badge">✦ AI</span><p>'+res+'</p></div>';}else t.innerHTML='<p style="font-size:.72rem;color:var(--rose);margin-top:.3rem">AI unavailable</p>';}
+function addTicker(){const inp=document.getElementById('add-ticker');const tk=inp.value.trim().toUpperCase();if(!tk)return;S=getS();if(!S.watchlist)S.watchlist=[];if(S.watchlist.indexOf(tk)===-1){S.watchlist.push(tk);saveS(S);}inp.value='';renderWatchlist();}
+function removeTicker(idx){S=getS();S.watchlist.splice(idx,1);saveS(S);renderWatchlist();}
+function populateChartDrop(){S=getS();const sel=document.getElementById('chart-ticker');const prev=sel.value;sel.innerHTML='';(S.watchlist||[]).forEach(tk=>{const o=document.createElement('option');o.value=tk;o.textContent=tk;sel.appendChild(o);});if(prev&&S.watchlist.indexOf(prev)!==-1)sel.value=prev;drawCharts();}
+
+let _chartData={};
+async function drawCharts(){const tk=document.getElementById('chart-ticker').value;if(!tk)return;const[tkD,spD]=await Promise.all([yahooFetch(tk,'1d','6mo'),yahooFetch('SPY','1d','6mo')]);if(!tkD)return;_chartData={tk,tkD,spD};const closes=tkD.indicators.quote[0].close;drawPriceMA(closes,tk);drawVol(closes);if(spD)drawAlpha(closes,spD.indicators.quote[0].close,tk);}
+function drawPriceMA(closes,label){const canvas=document.getElementById('chart-price');const ctx=canvas.getContext('2d');const W=canvas.parentElement.clientWidth-24;canvas.width=W;canvas.height=180;ctx.clearRect(0,0,W,180);const valid=closes.map((v,i)=>({v,i})).filter(o=>o.v!=null);if(valid.length<2)return;const vals=valid.map(o=>o.v);const mn=Math.min(...vals),mx=Math.max(...vals),rng=mx-mn||1;const pad={t:15,b:20,l:48,r:8};const cw=W-pad.l-pad.r,ch=180-pad.t-pad.b;const xOf=i=>pad.l+i/(valid.length-1)*cw;const yOf=v=>pad.t+(1-(v-mn)/rng)*ch;ctx.strokeStyle='rgba(201,168,76,0.08)';ctx.lineWidth=.5;for(let g=0;g<5;g++){const gy=pad.t+g/4*ch;ctx.beginPath();ctx.moveTo(pad.l,gy);ctx.lineTo(W-pad.r,gy);ctx.stroke();ctx.fillStyle='#3d3526';ctx.font='8px Montserrat';ctx.textAlign='right';ctx.fillText((mx-g/4*rng).toFixed(0),pad.l-4,gy+3);}ctx.strokeStyle='rgba(201,168,76,0.3)';ctx.lineWidth=1.8;ctx.beginPath();valid.forEach((o,i)=>{const x=xOf(i),y=yOf(o.v);i===0?ctx.moveTo(x,y):ctx.lineTo(x,y);});ctx.stroke();function drawMA(period,color){if(vals.length<period)return;ctx.strokeStyle=color;ctx.lineWidth=1.1;ctx.setLineDash([4,2]);ctx.beginPath();let started=false;for(let i=period-1;i<vals.length;i++){let sum=0;for(let j=i-period+1;j<=i;j++)sum+=vals[j];const avg=sum/period,x=xOf(i),y=yOf(avg);if(!started){ctx.moveTo(x,y);started=true;}else ctx.lineTo(x,y);}ctx.stroke();ctx.setLineDash([]);}drawMA(20,'rgba(201,168,76,0.7)');drawMA(50,'rgba(201,107,74,0.7)');}
+function drawVol(closes){const canvas=document.getElementById('chart-vol');const ctx=canvas.getContext('2d');const W=canvas.parentElement.clientWidth-24;canvas.width=W;canvas.height=180;ctx.clearRect(0,0,W,180);const returns=[];for(let i=1;i<closes.length;i++){if(closes[i]!=null&&closes[i-1]!=null&&closes[i-1]!==0)returns.push((closes[i]-closes[i-1])/closes[i-1]*100);else returns.push(0);}const vols=[];for(let i=29;i<returns.length;i++){const sl=returns.slice(i-29,i+1);const mean=sl.reduce((a,b)=>a+b,0)/sl.length;vols.push(Math.sqrt(sl.reduce((a,b)=>a+(b-mean)*(b-mean),0)/sl.length));}if(vols.length<2)return;const pad={t:15,b:20,l:48,r:8};const cw=W-pad.l-pad.r,ch=180-pad.t-pad.b;const mx=Math.max(...vols,2.5);const barW=Math.max(1,cw/vols.length-0.5);vols.forEach((v,i)=>{const x=pad.l+i/vols.length*cw;const h=v/mx*ch;ctx.fillStyle=v<1?'rgba(143,190,116,0.6)':v<2?'rgba(201,168,76,0.6)':'rgba(201,107,74,0.6)';ctx.fillRect(x,pad.t+ch-h,barW,h);});}
+function drawAlpha(tkC,spC,label){const canvas=document.getElementById('chart-alpha');const ctx=canvas.getContext('2d');const W=canvas.parentElement.clientWidth-24;canvas.width=W;canvas.height=180;ctx.clearRect(0,0,W,180);const len=Math.min(tkC.length,spC.length);const tkN=[],spN=[];let tkBase=null,spBase=null;for(let i=0;i<len;i++){if(tkC[i]!=null&&spC[i]!=null){if(tkBase===null){tkBase=tkC[i];spBase=spC[i];}tkN.push((tkC[i]/tkBase-1)*100);spN.push((spC[i]/spBase-1)*100);}}if(tkN.length<2)return;const all=tkN.concat(spN);const mn=Math.min(...all),mx=Math.max(...all),rng=mx-mn||1;const pad={t:15,b:20,l:48,r:8};const cw=W-pad.l-pad.r,ch=180-pad.t-pad.b;const xOf=i=>pad.l+i/(tkN.length-1)*cw;const yOf=v=>pad.t+(1-(v-mn)/rng)*ch;ctx.strokeStyle='rgba(201,168,76,0.08)';ctx.lineWidth=.5;for(let g=0;g<5;g++){const gy=pad.t+g/4*ch;ctx.beginPath();ctx.moveTo(pad.l,gy);ctx.lineTo(W-pad.r,gy);ctx.stroke();ctx.fillStyle='#3d3526';ctx.font='8px Montserrat';ctx.textAlign='right';ctx.fillText((mx-g/4*rng).toFixed(1)+'%',pad.l-4,gy+3);}if(mn<0&&mx>0){ctx.strokeStyle='rgba(201,168,76,0.15)';ctx.lineWidth=.5;ctx.setLineDash([3,3]);ctx.beginPath();ctx.moveTo(pad.l,yOf(0));ctx.lineTo(W-pad.r,yOf(0));ctx.stroke();ctx.setLineDash([]);}ctx.strokeStyle='rgba(61,53,38,0.8)';ctx.lineWidth=1.2;ctx.beginPath();spN.forEach((v,i)=>{const x=xOf(i),y=yOf(v);i===0?ctx.moveTo(x,y):ctx.lineTo(x,y);});ctx.stroke();ctx.strokeStyle='rgba(201,168,76,0.8)';ctx.lineWidth=2;ctx.beginPath();tkN.forEach((v,i)=>{const x=xOf(i),y=yOf(v);i===0?ctx.moveTo(x,y):ctx.lineTo(x,y);});ctx.stroke();ctx.font='bold 8px Montserrat';ctx.fillStyle='rgba(201,168,76,0.8)';ctx.fillText(label,pad.l+4,pad.t+10);ctx.fillStyle='#3d3526';ctx.fillText('SPY',pad.l+40,pad.t+10);}
+async function explainCharts(){const btn=document.getElementById('explain-btn');const target=document.getElementById('chart-explanation');const tk=document.getElementById('chart-ticker').value;if(!tk||!_chartData.tkD)return;const dk=tk+'_explain_'+new Date().toISOString().slice(0,10);S=getS();if(S.market_cache?.[dk]){target.innerHTML='<div class="ai-card"><span class="ai-badge">✦ AI</span><p>'+S.market_cache[dk]+'</p></div>';return;}btn.disabled=true;btn.textContent='Analysing...';const closes=_chartData.tkD.indicators.quote[0].close.filter(v=>v!=null);const price=closes[closes.length-1];const returns=[];for(let i=1;i<closes.length;i++)if(closes[i]&&closes[i-1])returns.push((closes[i]-closes[i-1])/closes[i-1]*100);const vol30=returns.length>=30?Math.sqrt(returns.slice(-30).reduce((a,b)=>a+(b-returns.slice(-30).reduce((s,v)=>s+v,0)/30)**2,0)/30):0;const ret6m=closes.length>1?((closes[closes.length-1]/closes[0]-1)*100):0;let spyRet=0;if(_chartData.spD){const sc=_chartData.spD.indicators.quote[0].close.filter(v=>v!=null);if(sc.length>1)spyRet=(sc[sc.length-1]/sc[0]-1)*100;}const res=await callClaude('Financial educator, direct and concise, 4 sentences max.','Data for '+tk+': price $'+price.toFixed(2)+', 30d vol '+vol30.toFixed(2)+'%, 6mo return '+ret6m.toFixed(1)+'%, SPY 6mo '+spyRet.toFixed(1)+'%. Plain explanation: risky? beating market? what to know?');btn.disabled=false;btn.textContent='✦ Explain These Charts';if(res){S=getS();if(!S.market_cache)S.market_cache={};S.market_cache[dk]=res;saveS(S);target.innerHTML='<div class="ai-card"><span class="ai-badge">✦ AI</span><p>'+res+'</p></div>';}else target.innerHTML='<p style="font-size:.72rem;color:var(--rose);margin-top:.3rem">AI unavailable</p>';}
+
+// ─── AI FEED ────────────────────────────────────────────────────────────────
+const CURRICULUM=['alpha','beta','volatility','standard deviation','Sharpe ratio','risk-adjusted return','drawdown','correlation','P/E ratio','EPS','market cap','revenue vs profit','gross margin','EBITDA','price-to-sales','book value','index funds','diversification','dollar-cost averaging','compound interest','rebalancing','ETFs vs stocks','inflation','bond yields','Fed rate decisions','sector rotation','macro vs micro','GDP basics','unemployment and markets'];
+async function fetchLesson(force){S=getS();const dk=new Date().toISOString().slice(0,10);const body=document.getElementById('lesson-body');if(!force&&S.lesson_cache?.[dk]){renderLesson(S.lesson_cache[dk]);return;}if(force){S.lesson_index=(S.lesson_index||0)+1;if(S.lesson_index>=CURRICULUM.length)S.lesson_index=0;saveS(S);}const idx=S.lesson_index||0;const concept=CURRICULUM[idx%CURRICULUM.length];body.innerHTML='<p class="loading" style="color:var(--muted);font-size:.77rem">Loading lesson on '+concept+'...</p>';const raw=await callClaude('Teach investing. Return valid JSON only, no markdown.','Teach: '+concept+'. JSON: {"concept":"","explanation":"","example":"","why_it_matters":"","fun_fact":""}. explanation=2 sentences plain english. example=real company. why_it_matters=1 sentence. fun_fact=1 line. Max 100 words.');if(!raw){body.innerHTML='<p style="color:var(--rose);font-size:.77rem">AI unavailable</p>';return;}try{const data=JSON.parse(raw);S=getS();if(!S.lesson_cache)S.lesson_cache={};S.lesson_cache[dk]=data;saveS(S);renderLesson(data);}catch(e){body.innerHTML='<p style="font-size:.77rem;color:var(--text2)">'+raw.replace(/</g,'&lt;')+'</p>';}}
+function renderLesson(d){document.getElementById('lesson-body').innerHTML='<h4>'+d.concept+'</h4><div class="lesson-lbl">Explanation</div><p>'+d.explanation+'</p><div class="lesson-lbl">Example</div><div class="lesson-example">'+d.example+'</div><div class="lesson-lbl">Why it matters</div><p>'+d.why_it_matters+'</p>'+(d.fun_fact?'<p style="font-style:italic;font-size:.72rem;color:var(--muted);margin-top:.3rem">'+d.fun_fact+'</p>':'');}
+async function fetchNews(force){
+  S=getS();const today=new Date();const dayNum=Math.floor(today.getTime()/86400000);const ck='news_'+dayNum;const body=document.getElementById('news-body');
+  if(!force&&S.news_cache?.[ck]){renderNews(S.news_cache[ck]);return;}
+  body.innerHTML='<p class="loading" style="color:var(--muted);font-size:.77rem">Fetching live headlines...</p>';
+  const newsKey=(S.newsapi_key||'').trim();
+  if(!newsKey){body.innerHTML='<p style="color:var(--rose);font-size:.77rem">Add NewsAPI key in Settings</p>';return;}
+  try{
+    // Fetch top business + general headlines
+    const [bizRes,worldRes]=await Promise.all([
+      fetch(`https://newsapi.org/v2/top-headlines?category=business&pageSize=3&apiKey=${newsKey}`),
+      fetch(`https://newsapi.org/v2/top-headlines?category=general&pageSize=3&language=en&apiKey=${newsKey}`)
+    ]);
+    const bizData=await bizRes.json();
+    const worldData=await worldRes.json();
+    const bizArticles=bizData.articles||[];
+    const worldArticles=worldData.articles||[];
+    const data={biz:bizArticles.slice(0,3),world:worldArticles.slice(0,3)};
+    S=getS();if(!S.news_cache)S.news_cache={};S.news_cache[ck]=data;saveS(S);
+    renderNews(data);
+  }catch(e){body.innerHTML='<p style="color:var(--rose);font-size:.77rem">News fetch failed — check NewsAPI key</p>';}
+}
+function renderNews(d){
+  const fmtArticle=(a)=>`<div style="margin-bottom:.5rem;padding-bottom:.5rem;border-bottom:1px solid var(--border)">
+    <div style="font-size:.78rem;font-weight:500;color:var(--text);line-height:1.4;margin-bottom:.15rem">${a.title||''}</div>
+    <div style="font-size:.68rem;color:var(--muted)">${a.source?.name||''} · ${a.publishedAt?new Date(a.publishedAt).toLocaleDateString():''}</div>
+    ${a.description?`<div style="font-size:.72rem;color:var(--text2);margin-top:.15rem;line-height:1.4">${a.description.slice(0,100)}...</div>`:''}
+  </div>`;
+  document.getElementById('news-body').innerHTML=
+    '<div class="news-lbl">Markets & Business</div>'+
+    (d.biz&&d.biz.length?d.biz.map(fmtArticle).join(''):'<p style="font-size:.77rem;color:var(--muted)">No articles</p>')+
+    '<div class="news-lbl" style="margin-top:.35rem">World Headlines</div>'+
+    (d.world&&d.world.length?d.world.map(fmtArticle).join(''):'<p style="font-size:.77rem;color:var(--muted)">No articles</p>');
+}
+async function fetchBullets(){S=getS();const dk=new Date().toISOString().slice(0,10);const body=document.getElementById('bullets-body');if(S.market_cache?.['bullets_'+dk]){renderBullets(S.market_cache['bullets_'+dk]);return;}body.innerHTML='<p class="loading" style="color:var(--muted);font-size:.77rem">Fetching...</p>';const dateStr=new Date().toLocaleDateString('en-US',{weekday:'long',year:'numeric',month:'long',day:'numeric'});const raw=await callClaude('Market analyst. Return valid JSON only.','Today is '+dateStr+'. JSON: {"bullets":["...x5"],"theme":"","watch":""}. bullets=5 items max 15 words each.');if(!raw){body.innerHTML='<p style="color:var(--rose);font-size:.77rem">AI unavailable</p>';return;}try{const data=JSON.parse(raw);S=getS();if(!S.market_cache)S.market_cache={};S.market_cache['bullets_'+dk]=data;saveS(S);renderBullets(data);}catch(e){body.innerHTML='<p style="font-size:.77rem;color:var(--text2)">'+raw.replace(/</g,'&lt;')+'</p>';}}
+function renderBullets(d){document.getElementById('bullets-body').innerHTML='<div style="position:relative"><span class="ai-badge" style="position:absolute;top:0;right:0">✦ AI</span>'+(d.bullets||[]).map(b=>'<div class="bullet-item">'+b+'</div>').join('')+'<div style="font-size:.79rem;font-weight:500;color:var(--text2);margin-top:.5rem;font-family:\'Cormorant Garamond\',serif;font-style:italic">'+d.theme+'</div><div style="font-size:.75rem;margin-top:.3rem;padding:.4rem .7rem;background:var(--gold-dim);border:1px solid rgba(201,168,76,0.2)"><span style="font-family:\'Tenor Sans\',sans-serif;font-size:.6rem;text-transform:uppercase;letter-spacing:.1em;color:var(--gold)">Watch: </span>'+d.watch+'</div></div>';}
+
+// ─── INIT ───────────────────────────────────────────────────────────────────
+document.addEventListener('DOMContentLoaded',()=>{
+  loadApiKey();loadPolygonKey();
+  const today=new Date().toISOString().slice(0,10);
+  ['act-date','hoop-date','run-date','tennis-date','lift-date','bet-date'].forEach(id=>{const el=document.getElementById(id);if(el)el.value=today;});
+  renderActivities();renderHoopLog();renderRunLog();renderTennisLog();renderLiftLog();
+  renderDailyGoals();renderWeeklyGoals();renderIdeas();renderNotes();
+  renderBets();renderCalendar();
+});
+</script>
+</body>
+</html>
